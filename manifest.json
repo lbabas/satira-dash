@@ -1,0 +1,9 @@
+{
+  "name": "Sátira Dash: La Cacería Literaria",
+  "short_name": "Sátira Dash",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#E6DCC3",
+  "theme_color": "#2B2A27"
+}
