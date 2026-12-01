@@ -136,6 +136,23 @@
       background: var(--tierra);
       transition: width 0.15s;
     }
+    #alerta-jefe {
+      display: none;
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--tierra);
+      color: var(--papel);
+      border: 3px solid var(--tinta);
+      box-shadow: 4px 4px 0 var(--tinta);
+      padding: 4px 18px;
+      font-family: 'Bangers', cursive;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      z-index: 12;
+      pointer-events: none;
+    }
     #lienzo {
       width: 100%;
       height: 100%;
@@ -183,7 +200,7 @@
     <div class="tarjeta">
       <span class="etiqueta">EDICIÓN EXTRAORDINARIA • 125 BPM</span>
       <h1>LA CACERÍA LITERARIA</h1>
-      <p>Izquierda: Golpe Aire (Lupa) • Derecha: Golpe Tierra (Libro)<br>¡Esquiva las cintas de PROHIBIDO LEER!</p>
+      <p>Izquierda: Saltar / Golpe Aire • Derecha: Golpe Tierra<br>¡Salta las cintas de PROHIBIDO y golpea al Inquisidor cuando se acerque!</p>
       <button id="btn-jugar" class="btn">¡A LA CALLE!</button>
     </div>
   </section>
@@ -194,9 +211,10 @@
       <div class="hud-box">DEMOCRACIA <div class="barra"><div id="hud-vida"></div></div></div>
       <div class="hud-box">PUNTOS <span id="hud-puntos" class="val">000000</span></div>
     </div>
+    <div id="alerta-jefe">¡DUELO! ¡TOCA RÁPIDO PARA COMBO!</div>
     <canvas id="lienzo"></canvas>
     <div class="controles">
-      <div id="zona-aire" class="zona">[ TOCA IZQUIERDA: AIRE ]</div>
+      <div id="zona-aire" class="zona">[ TOCA IZQUIERDA: AIRE / SALTAR ]</div>
       <div id="zona-tierra" class="zona">[ TOCA DERECHA: TIERRA ]</div>
     </div>
   </section>
@@ -221,7 +239,7 @@
     window.addEventListener('resize', ajustarPantalla);
     ajustarPantalla();
 
-    // Carga imágenes y vuelve transparente el color crema de fondo automáticamente
+    // Limpia el fondo crema de los sprites automáticamente
     function cargarSpriteLimpio(src, callback) {
       const img = new Image();
       img.src = src;
@@ -251,10 +269,11 @@
     cargarSpriteLimpio('prota.jpg', res => spriteProta = res);
     cargarSpriteLimpio('enemigos1.jpg', res => spriteEnemigos = res);
 
-    // Motor de audio y música rítmica sintetizada (125 BPM)
+    // Motor de audio y música rítmica constante (125 BPM)
     let audioCtx, timerMusica;
     const BPM = 125;
     const BEAT = 60 / BPM; // 0.48s por pulso
+    const VELOCIDAD_CONSTANTE = 480; // Píxeles por segundo fijos (sin cambios de velocidad)
     const FRASES = ["¡ES VÍCTOR HUGO!", "¡CLÁSICO!", "¡NO ES TERROR!", "¡POESÍA!", "¡AMPAY!"];
 
     function tocarNotaSynth(freq, tipo, duracion, vol) {
@@ -277,10 +296,10 @@
       timerMusica = setInterval(() => {
         if (!jugando) return;
         const nota = melodia[paso % melodia.length];
-        tocarNotaSynth(nota / 2, 'sawtooth', 0.22, 0.12); // Bajo punk
-        if (paso % 2 === 0) tocarNotaSynth(95, 'sine', 0.12, 0.25); // Bombo
-        if (paso % 2 === 1) tocarNotaSynth(320, 'square', 0.06, 0.08); // Caja
-        if (paso % 4 === 0) tocarNotaSynth(nota * 2, 'triangle', 0.18, 0.09); // Melodía
+        tocarNotaSynth(nota / 2, 'sawtooth', 0.22, 0.12);
+        if (paso % 2 === 0) tocarNotaSynth(95, 'sine', 0.12, 0.25);
+        if (paso % 2 === 1) tocarNotaSynth(320, 'square', 0.06, 0.08);
+        if (paso % 4 === 0) tocarNotaSynth(nota * 2, 'triangle', 0.18, 0.09);
         paso++;
       }, BEAT * 500);
     }
@@ -291,44 +310,93 @@
     let fondoX = 0;
     let puntos = 0;
     let combo = 0;
+    let maxCombo = 0;
     let vida = 100;
     let poseProta = 0; // 0: correr, 1: aire, 2: tierra, 3: daño
     let tiempoPose = 0;
+    let tiempoEnAire = 0;
     let carrilProta = 'tierra';
+    let sacudida = 0;
+    let retrocesoJefe = 0;
     let notas = [];
     let textosFlotantes = [];
 
+    // Tramos donde el villano principal se acerca para combate combo
+    const DUELOS_JEFE = [
+      { inicio: 42, fin: 52 },
+      { inicio: 92, fin: 105 }
+    ];
+
+    function enDueloJefe(beatActual) {
+      return DUELOS_JEFE.some(d => beatActual >= d.inicio && beatActual <= d.fin);
+    }
+
     function crearMapaRuta1() {
       notas = [];
-      const patron = [
+      // 112 pulsos (~54 segundos) con ritmo constante y retos de esquive
+      const secuencia = [
+        // Tramo 1: Patrulla literaria
         { b: 4, c: 'tierra', t: 'enemigo' },
         { b: 6, c: 'tierra', t: 'enemigo' },
         { b: 8, c: 'aire',   t: 'enemigo' },
         { b: 10, c: 'tierra', t: 'obstaculo' },
         { b: 12, c: 'aire',   t: 'enemigo' },
-        { b: 13, c: 'tierra', t: 'enemigo' },
-        { b: 16, c: 'aire',   t: 'enemigo' },
-        { b: 18, c: 'aire',   t: 'obstaculo' },
-        { b: 20, c: 'tierra', t: 'enemigo' },
+        { b: 14, c: 'tierra', t: 'enemigo' },
+        { b: 15, c: 'aire',   t: 'enemigo' },
+        { b: 17, c: 'tierra', t: 'obstaculo' },
+        { b: 19, c: 'aire',   t: 'enemigo' },
         { b: 21, c: 'tierra', t: 'enemigo' },
-        { b: 23, c: 'aire',   t: 'enemigo' },
-        { b: 25, c: 'tierra', t: 'obstaculo' },
-        { b: 27, c: 'aire',   t: 'enemigo' },
-        { b: 28, c: 'tierra', t: 'enemigo' },
-        { b: 30, c: 'aire',   t: 'enemigo' },
-        { b: 32, c: 'tierra', t: 'enemigo' },
+        { b: 22, c: 'tierra', t: 'enemigo' },
+        { b: 24, c: 'aire',   t: 'obstaculo' },
+        { b: 26, c: 'tierra', t: 'enemigo' },
+        { b: 28, c: 'aire',   t: 'enemigo' },
+        { b: 29, c: 'tierra', t: 'enemigo' },
+        { b: 31, c: 'tierra', t: 'obstaculo' },
         { b: 33, c: 'aire',   t: 'enemigo' },
-        { b: 34, c: 'tierra', t: 'enemigo' },
-        { b: 36, c: 'aire',   t: 'obstaculo' },
+        { b: 35, c: 'tierra', t: 'enemigo' },
+        { b: 36, c: 'aire',   t: 'enemigo' },
         { b: 38, c: 'tierra', t: 'enemigo' },
-        { b: 40, c: 'aire',   t: 'enemigo' },
-        { b: 41, c: 'tierra', t: 'enemigo' },
-        { b: 42, c: 'aire',   t: 'enemigo' },
-        { b: 44, c: 'tierra', t: 'enemigo' }
+        // Beats 42 a 52: PRIMER DUELO CONTRA EL INQUISIDOR (MASH COMBO)
+        // Tramo 2: Persecución intensa
+        { b: 55, c: 'tierra', t: 'obstaculo' },
+        { b: 57, c: 'aire',   t: 'enemigo' },
+        { b: 58, c: 'tierra', t: 'enemigo' },
+        { b: 60, c: 'aire',   t: 'obstaculo' },
+        { b: 62, c: 'tierra', t: 'enemigo' },
+        { b: 63, c: 'tierra', t: 'enemigo' },
+        { b: 65, c: 'aire',   t: 'enemigo' },
+        { b: 67, c: 'tierra', t: 'obstaculo' },
+        { b: 69, c: 'aire',   t: 'enemigo' },
+        { b: 70, c: 'tierra', t: 'enemigo' },
+        { b: 72, c: 'aire',   t: 'enemigo' },
+        { b: 74, c: 'tierra', t: 'obstaculo' },
+        { b: 76, c: 'aire',   t: 'enemigo' },
+        { b: 77, c: 'aire',   t: 'enemigo' },
+        { b: 79, c: 'tierra', t: 'enemigo' },
+        { b: 81, c: 'aire',   t: 'obstaculo' },
+        { b: 83, c: 'tierra', t: 'enemigo' },
+        { b: 84, c: 'aire',   t: 'enemigo' },
+        { b: 86, c: 'tierra', t: 'enemigo' },
+        { b: 88, c: 'tierra', t: 'obstaculo' },
+        // Beats 92 a 105: DUELO FINAL CONTRA EL INQUISIDOR
+        { b: 108, c: 'aire',  t: 'enemigo' },
+        { b: 109, c: 'tierra', t: 'enemigo' }
       ];
-      patron.forEach(p => {
+      secuencia.forEach(p => {
         notas.push({ tiempo: p.b * BEAT, carril: p.c, tipo: p.t, resuelta: false });
       });
+    }
+
+    function recibirDano(cantidad, motivo, x, y) {
+      vida = Math.max(0, vida - cantidad);
+      combo = 0;
+      poseProta = 3;
+      tiempoPose = 22;
+      sacudida = 14;
+      tocarNotaSynth(100, 'sawtooth', 0.28, 0.35);
+      textosFlotantes.push({ txt: motivo, x: x + 20, y: y - 40, color: "#2B2A27", a: 1 });
+      actualizarHUD();
+      if (vida <= 0) terminarPartida(false);
     }
 
     function actualizarHUD() {
@@ -340,37 +408,57 @@
     function golpear(carril) {
       if (!jugando) return;
       const tActual = audioCtx.currentTime - tInicio;
-      carrilProta = carril;
-      poseProta = carril === 'aire' ? 1 : 2;
-      tiempoPose = 14;
+      const beatActual = tActual / BEAT;
+
+      // Control de salto/carril del protagonista
+      if (carril === 'aire') {
+        carrilProta = 'aire';
+        tiempoEnAire = 28; // Mantiene al personaje en el aire ~0.46s para saltar obstáculos
+        poseProta = 1;
+      } else {
+        carrilProta = 'tierra';
+        tiempoEnAire = 0;
+        poseProta = 2;
+      }
+      tiempoPose = 15;
 
       const xImpacto = canvas.width * 0.22;
       const yImpacto = carril === 'aire' ? canvas.height * 0.36 : canvas.height * 0.74;
 
+      // 1. Si el villano está cerca en modo Duelo, cada toque le conecta un combo
+      if (enDueloJefe(beatActual)) {
+        combo++;
+        if (combo > maxCombo) maxCombo = combo;
+        puntos += 200;
+        retrocesoJefe = 18;
+        tocarNotaSynth(carril === 'aire' ? 620 : 440, 'triangle', 0.12, 0.28);
+        const f = FRASES[Math.floor(Math.random() * FRASES.length)];
+        textosFlotantes.push({ txt: f, x: xImpacto + 95, y: canvas.height * 0.42 - Math.random() * 40, color: "#9E2A2B", a: 1 });
+        actualizarHUD();
+        return;
+      }
+
+      // 2. Buscar enemigo u obstáculo en la zona de golpe
       const objetivo = notas.find(n =>
-        !n.resuelta && n.carril === carril && Math.abs(n.tiempo - tActual) <= 0.22
+        !n.resuelta && n.carril === carril && Math.abs(n.tiempo - tActual) <= 0.20
       );
 
       if (objetivo) {
         objetivo.resuelta = true;
         if (objetivo.tipo === 'obstaculo') {
-          vida = Math.max(0, vida - 20);
-          combo = 0;
-          poseProta = 3;
-          tocarNotaSynth(110, 'sawtooth', 0.25, 0.3);
-          textosFlotantes.push({ txt: "¡CENSURADO!", x: xImpacto + 30, y: yImpacto - 40, color: "#2B2A27", a: 1 });
+          recibirDano(20, "¡CHOCASTE!", xImpacto, yImpacto);
         } else {
           combo++;
+          if (combo > maxCombo) maxCombo = combo;
           puntos += 150 * (1 + Math.floor(combo / 5));
           tocarNotaSynth(carril === 'aire' ? 580 : 390, 'triangle', 0.14, 0.25);
           const f = FRASES[Math.floor(Math.random() * FRASES.length)];
           textosFlotantes.push({ txt: f, x: xImpacto + 30, y: yImpacto - 40, color: "#9E2A2B", a: 1 });
+          actualizarHUD();
         }
       } else {
         tocarNotaSynth(190, 'sine', 0.08, 0.12);
       }
-      actualizarHUD();
-      if (vida <= 0) terminarPartida(false);
     }
 
     document.getElementById('zona-aire').addEventListener('pointerdown', e => { e.preventDefault(); golpear('aire'); });
@@ -383,19 +471,29 @@
     function terminarPartida(victoria) {
       jugando = false;
       clearInterval(timerMusica);
+      document.getElementById('alerta-jefe').style.display = 'none';
       document.getElementById('fin-sub').textContent = victoria ? "RUTA 1 COMPLETADA" : "LA CENSURA GANÓ";
       document.getElementById('fin-titulo').textContent = victoria ? "¡VIVA LA LITERATURA!" : "¡LIBRO CONFISCADO!";
-      document.getElementById('fin-detalle').textContent = `Puntaje final: ${puntos} pts`;
+      document.getElementById('fin-detalle').textContent = `Puntaje: ${puntos} pts • Combo Máximo: x${maxCombo}`;
       document.getElementById('modal-fin').style.display = 'flex';
     }
 
     function loop() {
       if (!jugando) return;
       const tActual = audioCtx.currentTime - tInicio;
+      const beatActual = tActual / BEAT;
+
+      ctx.save();
+      if (sacudida > 0) {
+        ctx.translate((Math.random() - 0.5) * sacudida, (Math.random() - 0.5) * sacudida);
+        sacudida *= 0.85;
+        if (sacudida < 0.5) sacudida = 0;
+      }
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Fondo en movimiento continuo
-      fondoX -= 2.5;
+      // Fondo desplazándose a ritmo constante
+      fondoX -= 3;
       if (fondoX <= -canvas.width) fondoX = 0;
       if (imgFondo.complete) {
         ctx.drawImage(imgFondo, fondoX, 0, canvas.width, canvas.height);
@@ -416,7 +514,7 @@
       ctx.strokeStyle = 'rgba(158, 42, 43, 0.65)';
       ctx.beginPath(); ctx.moveTo(0, yTierra); ctx.lineTo(canvas.width, yTierra); ctx.stroke();
 
-      // Puntos de golpeo
+      // Puntos de impacto
       [{ y: yAire, c: '#355C7D' }, { y: yTierra, c: '#9E2A2B' }].forEach(z => {
         ctx.beginPath();
         ctx.arc(xImpacto, z.y, 26, 0, Math.PI * 2);
@@ -427,19 +525,16 @@
         ctx.stroke();
       });
 
-      // Dibujar Jefe (El Inquisidor) a la derecha
-      if (spriteEnemigos) {
-        const sw = spriteEnemigos.width / 4;
-        const sh = spriteEnemigos.height;
-        const hJefe = canvas.height * 0.42;
-        const wJefe = hJefe * (sw / sh);
-        const flotar = Math.sin(tActual * 5) * 8;
-        ctx.drawImage(spriteEnemigos, sw * 3, 0, sw, sh, canvas.width - wJefe - 15, canvas.height * 0.35 + flotar, wJefe, hJefe);
+      // Gestión de altura del protagonista (salto temporal al tocar aire)
+      if (tiempoEnAire > 0) {
+        tiempoEnAire--;
+        if (tiempoEnAire === 0) carrilProta = 'tierra';
       }
-
-      // Dibujar Protagonista
-      if (tiempoPose > 0) tiempoPose--;
-      else { poseProta = 0; carrilProta = 'tierra'; }
+      if (tiempoPose > 0) {
+        tiempoPose--;
+      } else {
+        poseProta = 0;
+      }
 
       const yProta = carrilProta === 'aire' ? yAire : yTierra;
       if (spriteProta) {
@@ -450,21 +545,50 @@
         ctx.drawImage(spriteProta, sw * poseProta, 0, sw, sh, xImpacto - wP * 0.72, yProta - hP * 0.55, wP, hP);
       }
 
-      // Dibujar Enemigos y Obstáculos
-      const velocidad = canvas.width * 0.55;
+      // Movimiento dinámico del Villano Principal (El Inquisidor)
+      const duelo = enDueloJefe(beatActual);
+      document.getElementById('alerta-jefe').style.display = duelo ? 'block' : 'none';
+
+      if (spriteEnemigos) {
+        const sw = spriteEnemigos.width / 4;
+        const sh = spriteEnemigos.height;
+        const hJefe = duelo ? canvas.height * 0.52 : canvas.height * 0.42;
+        const wJefe = hJefe * (sw / sh);
+
+        if (retrocesoJefe > 0) retrocesoJefe *= 0.8;
+        const xJefeObjetivo = duelo ? (xImpacto + 65 + retrocesoJefe) : (canvas.width - wJefe - 15);
+        const yJefe = (duelo ? canvas.height * 0.28 : canvas.height * 0.35) + Math.sin(tActual * 6) * 8;
+
+        ctx.drawImage(spriteEnemigos, sw * 3, 0, sw, sh, xJefeObjetivo, yJefe, wJefe, hJefe);
+      }
+
+      // Enemigos y Obstáculos con colisión real
       notas.forEach(n => {
         if (n.resuelta) return;
         const dt = n.tiempo - tActual;
-        const nx = xImpacto + dt * velocidad;
+        const nx = xImpacto + dt * VELOCIDAD_CONSTANTE;
         const ny = n.carril === 'aire' ? yAire : yTierra;
 
-        if (dt < -0.22) {
+        // Colisión directa con obstáculo si estás en el mismo carril al cruzarte con él
+        if (n.tipo === 'obstaculo' && Math.abs(dt) <= 0.08) {
+          if (carrilProta === n.carril) {
+            n.resuelta = true;
+            recibirDano(20, "¡CHOCASTE!", xImpacto, ny);
+            return;
+          }
+        }
+
+        // Si ya pasó el punto de impacto
+        if (dt < -0.18) {
           n.resuelta = true;
-          if (n.tipo === 'enemigo') {
-            combo = 0;
-            vida = Math.max(0, vida - 12);
+          if (n.tipo === 'obstaculo') {
+            // Esquivado con éxito
+            puntos += 100;
+            textosFlotantes.push({ txt: "¡ESQUIVADO!", x: xImpacto + 20, y: ny - 40, color: "#355C7D", a: 1 });
             actualizarHUD();
-            if (vida <= 0) terminarPartida(false);
+          } else {
+            // Enemigo no golpeado te hace daño
+            recibirDano(15, "¡GOLPE!", xImpacto, ny);
           }
           return;
         }
@@ -496,7 +620,9 @@
         if (t.a <= 0) textosFlotantes.splice(i, 1);
       });
 
-      if (tActual > 47 * BEAT) {
+      ctx.restore();
+
+      if (beatActual >= 112) {
         terminarPartida(true);
         return;
       }
@@ -506,7 +632,8 @@
     function comenzar() {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
-      puntos = 0; combo = 0; vida = 100;
+      puntos = 0; combo = 0; maxCombo = 0; vida = 100;
+      carrilProta = 'tierra'; tiempoEnAire = 0; poseProta = 0;
       actualizarHUD();
       crearMapaRuta1();
       document.getElementById('pantalla-menu').classList.remove('activa');
