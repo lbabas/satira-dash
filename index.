@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2B2A27">
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+  <title>Sátira Dash - Ruta 1</title>
+  <style>
+    :root {
+      --papel: #E6DCC3;
+      --tinta: #2B2A27;
+      --aire: #355C7D;
+      --tierra: #9E2A2B;
+      --acento: #D9A05B;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    body {
+      background: var(--papel);
+      color: var(--tinta);
+      font-family: 'Courier Prime', monospace;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+    #aviso-giro {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--tinta);
+      color: var(--papel);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      font-family: 'Bangers', cursive;
+      font-size: 2rem;
+      letter-spacing: 2px;
+    }
+    @media (orientation: portrait) {
+      #aviso-giro { display: flex; }
+    }
+    .pantalla {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .pantalla.activa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #pantalla-menu {
+      background: linear-gradient(rgba(230,220,195,0.82), rgba(230,220,195,0.88)), url('fondo1.jpg') center/cover;
+    }
+    .tarjeta {
+      background: var(--papel);
+      border: 4px solid var(--tinta);
+      box-shadow: 8px 8px 0 var(--tinta);
+      padding: 1.5rem 2.5rem;
+      text-align: center;
+      max-width: 90%;
+    }
+    .etiqueta {
+      background: var(--tierra);
+      color: var(--papel);
+      padding: 3px 10px;
+      font-size: 0.85rem;
+    }
+    h1 {
+      font-family: 'Bangers', cursive;
+      font-size: 3.4rem;
+      letter-spacing: 3px;
+      margin: 0.3rem 0;
+      text-shadow: 3px 3px 0 var(--acento);
+    }
+    .btn {
+      margin-top: 1rem;
+      background: var(--acento);
+      border: 3px solid var(--tinta);
+      box-shadow: 4px 4px 0 var(--tinta);
+      font-family: 'Bangers', cursive;
+      font-size: 1.7rem;
+      padding: 0.5rem 1.8rem;
+      cursor: pointer;
+    }
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--tinta);
+    }
+    .hud {
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      right: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .hud-box {
+      background: var(--papel);
+      border: 3px solid var(--tinta);
+      padding: 4px 10px;
+      box-shadow: 3px 3px 0 var(--tinta);
+      font-size: 0.9rem;
+    }
+    .hud .val {
+      font-family: 'Bangers', cursive;
+      font-size: 1.5rem;
+      margin-left: 6px;
+    }
+    .barra {
+      width: 140px;
+      height: 14px;
+      border: 2px solid var(--tinta);
+      background: #bbb;
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    #hud-vida {
+      width: 100%;
+      height: 100%;
+      background: var(--tierra);
+      transition: width 0.15s;
+    }
+    #lienzo {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controles {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      z-index: 5;
+    }
+    .zona {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px 18px;
+      font-family: 'Bangers', cursive;
+      font-size: 1.3rem;
+    }
+    #zona-aire {
+      justify-content: flex-start;
+      color: var(--aire);
+      text-shadow: 1px 1px 0 var(--papel);
+    }
+    #zona-tierra {
+      justify-content: flex-end;
+      color: var(--tierra);
+      text-shadow: 1px 1px 0 var(--papel);
+    }
+    #modal-fin {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(43,42,39,0.85);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="aviso-giro">GIRA TU TELÉFONO EN HORIZONTAL</div>
+
+  <section id="pantalla-menu" class="pantalla activa">
+    <div class="tarjeta">
+      <span class="etiqueta">EDICIÓN EXTRAORDINARIA • 125 BPM</span>
+      <h1>LA CACERÍA LITERARIA</h1>
+      <p>Izquierda: Golpe Aire (Lupa) • Derecha: Golpe Tierra (Libro)<br>¡Esquiva las cintas de PROHIBIDO LEER!</p>
+      <button id="btn-jugar" class="btn">¡A LA CALLE!</button>
+    </div>
+  </section>
+
+  <section id="pantalla-juego" class="pantalla">
+    <div class="hud">
+      <div class="hud-box">COMBO <span id="hud-combo" class="val">x0</span></div>
+      <div class="hud-box">DEMOCRACIA <div class="barra"><div id="hud-vida"></div></div></div>
+      <div class="hud-box">PUNTOS <span id="hud-puntos" class="val">000000</span></div>
+    </div>
+    <canvas id="lienzo"></canvas>
+    <div class="controles">
+      <div id="zona-aire" class="zona">[ TOCA IZQUIERDA: AIRE ]</div>
+      <div id="zona-tierra" class="zona">[ TOCA DERECHA: TIERRA ]</div>
+    </div>
+  </section>
+
+  <div id="modal-fin">
+    <div class="tarjeta">
+      <span class="etiqueta" id="fin-sub">EDICIÓN CERRADA</span>
+      <h1 id="fin-titulo">¡LIBERTAD DE EXPRESIÓN!</h1>
+      <p id="fin-detalle">Puntaje final: 0</p>
+      <button id="btn-reintentar" class="btn">VOLVER A JUGAR</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('lienzo');
+    const ctx = canvas.getContext('2d');
+
+    function ajustarPantalla() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', ajustarPantalla);
+    ajustarPantalla();
+
+    // Carga imágenes y vuelve transparente el color crema de fondo automáticamente
+    function cargarSpriteLimpio(src, callback) {
+      const img = new Image();
+      img.src = src;
+      img.onload = () => {
+        const off = document.createElement('canvas');
+        off.width = img.width;
+        off.height = img.height;
+        const octx = off.getContext('2d');
+        octx.drawImage(img, 0, 0);
+        const data = octx.getImageData(0, 0, off.width, off.height);
+        const px = data.data;
+        const r0 = px[0], g0 = px[1], b0 = px[2];
+        for (let i = 0; i < px.length; i += 4) {
+          if (Math.abs(px[i] - r0) < 32 && Math.abs(px[i+1] - g0) < 32 && Math.abs(px[i+2] - b0) < 32) {
+            px[i + 3] = 0;
+          }
+        }
+        octx.putImageData(data, 0, 0);
+        callback(off);
+      };
+    }
+
+    const imgFondo = new Image();
+    imgFondo.src = 'fondo1.jpg';
+    let spriteProta = null;
+    let spriteEnemigos = null;
+    cargarSpriteLimpio('prota.jpg', res => spriteProta = res);
+    cargarSpriteLimpio('enemigos1.jpg', res => spriteEnemigos = res);
+
+    // Motor de audio y música rítmica sintetizada (125 BPM)
+    let audioCtx, timerMusica;
+    const BPM = 125;
+    const BEAT = 60 / BPM; // 0.48s por pulso
+    const FRASES = ["¡ES VÍCTOR HUGO!", "¡CLÁSICO!", "¡NO ES TERROR!", "¡POESÍA!", "¡AMPAY!"];
+
+    function tocarNotaSynth(freq, tipo, duracion, vol) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = tipo;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duracion);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duracion);
+    }
+
+    function iniciarMusicaPrueba() {
+      const melodia = [220, 261.6, 293.6, 329.6, 349.2, 329.6, 293.6, 261.6];
+      let paso = 0;
+      timerMusica = setInterval(() => {
+        if (!jugando) return;
+        const nota = melodia[paso % melodia.length];
+        tocarNotaSynth(nota / 2, 'sawtooth', 0.22, 0.12); // Bajo punk
+        if (paso % 2 === 0) tocarNotaSynth(95, 'sine', 0.12, 0.25); // Bombo
+        if (paso % 2 === 1) tocarNotaSynth(320, 'square', 0.06, 0.08); // Caja
+        if (paso % 4 === 0) tocarNotaSynth(nota * 2, 'triangle', 0.18, 0.09); // Melodía
+        paso++;
+      }, BEAT * 500);
+    }
+
+    // Estado del juego
+    let jugando = false;
+    let tInicio = 0;
+    let fondoX = 0;
+    let puntos = 0;
+    let combo = 0;
+    let vida = 100;
+    let poseProta = 0; // 0: correr, 1: aire, 2: tierra, 3: daño
+    let tiempoPose = 0;
+    let carrilProta = 'tierra';
+    let notas = [];
+    let textosFlotantes = [];
+
+    function crearMapaRuta1() {
+      notas = [];
+      const patron = [
+        { b: 4, c: 'tierra', t: 'enemigo' },
+        { b: 6, c: 'tierra', t: 'enemigo' },
+        { b: 8, c: 'aire',   t: 'enemigo' },
+        { b: 10, c: 'tierra', t: 'obstaculo' },
+        { b: 12, c: 'aire',   t: 'enemigo' },
+        { b: 13, c: 'tierra', t: 'enemigo' },
+        { b: 16, c: 'aire',   t: 'enemigo' },
+        { b: 18, c: 'aire',   t: 'obstaculo' },
+        { b: 20, c: 'tierra', t: 'enemigo' },
+        { b: 21, c: 'tierra', t: 'enemigo' },
+        { b: 23, c: 'aire',   t: 'enemigo' },
+        { b: 25, c: 'tierra', t: 'obstaculo' },
+        { b: 27, c: 'aire',   t: 'enemigo' },
+        { b: 28, c: 'tierra', t: 'enemigo' },
+        { b: 30, c: 'aire',   t: 'enemigo' },
+        { b: 32, c: 'tierra', t: 'enemigo' },
+        { b: 33, c: 'aire',   t: 'enemigo' },
+        { b: 34, c: 'tierra', t: 'enemigo' },
+        { b: 36, c: 'aire',   t: 'obstaculo' },
+        { b: 38, c: 'tierra', t: 'enemigo' },
+        { b: 40, c: 'aire',   t: 'enemigo' },
+        { b: 41, c: 'tierra', t: 'enemigo' },
+        { b: 42, c: 'aire',   t: 'enemigo' },
+        { b: 44, c: 'tierra', t: 'enemigo' }
+      ];
+      patron.forEach(p => {
+        notas.push({ tiempo: p.b * BEAT, carril: p.c, tipo: p.t, resuelta: false });
+      });
+    }
+
+    function actualizarHUD() {
+      document.getElementById('hud-combo').textContent = `x${combo}`;
+      document.getElementById('hud-puntos').textContent = String(puntos).padStart(6, '0');
+      document.getElementById('hud-vida').style.width = `${vida}%`;
+    }
+
+    function golpear(carril) {
+      if (!jugando) return;
+      const tActual = audioCtx.currentTime - tInicio;
+      carrilProta = carril;
+      poseProta = carril === 'aire' ? 1 : 2;
+      tiempoPose = 14;
+
+      const xImpacto = canvas.width * 0.22;
+      const yImpacto = carril === 'aire' ? canvas.height * 0.36 : canvas.height * 0.74;
+
+      const objetivo = notas.find(n =>
+        !n.resuelta && n.carril === carril && Math.abs(n.tiempo - tActual) <= 0.22
+      );
+
+      if (objetivo) {
+        objetivo.resuelta = true;
+        if (objetivo.tipo === 'obstaculo') {
+          vida = Math.max(0, vida - 20);
+          combo = 0;
+          poseProta = 3;
+          tocarNotaSynth(110, 'sawtooth', 0.25, 0.3);
+          textosFlotantes.push({ txt: "¡CENSURADO!", x: xImpacto + 30, y: yImpacto - 40, color: "#2B2A27", a: 1 });
+        } else {
+          combo++;
+          puntos += 150 * (1 + Math.floor(combo / 5));
+          tocarNotaSynth(carril === 'aire' ? 580 : 390, 'triangle', 0.14, 0.25);
+          const f = FRASES[Math.floor(Math.random() * FRASES.length)];
+          textosFlotantes.push({ txt: f, x: xImpacto + 30, y: yImpacto - 40, color: "#9E2A2B", a: 1 });
+        }
+      } else {
+        tocarNotaSynth(190, 'sine', 0.08, 0.12);
+      }
+      actualizarHUD();
+      if (vida <= 0) terminarPartida(false);
+    }
+
+    document.getElementById('zona-aire').addEventListener('pointerdown', e => { e.preventDefault(); golpear('aire'); });
+    document.getElementById('zona-tierra').addEventListener('pointerdown', e => { e.preventDefault(); golpear('tierra'); });
+    window.addEventListener('keydown', e => {
+      if (e.key.toLowerCase() === 'f') golpear('aire');
+      if (e.key.toLowerCase() === 'j') golpear('tierra');
+    });
+
+    function terminarPartida(victoria) {
+      jugando = false;
+      clearInterval(timerMusica);
+      document.getElementById('fin-sub').textContent = victoria ? "RUTA 1 COMPLETADA" : "LA CENSURA GANÓ";
+      document.getElementById('fin-titulo').textContent = victoria ? "¡VIVA LA LITERATURA!" : "¡LIBRO CONFISCADO!";
+      document.getElementById('fin-detalle').textContent = `Puntaje final: ${puntos} pts`;
+      document.getElementById('modal-fin').style.display = 'flex';
+    }
+
+    function loop() {
+      if (!jugando) return;
+      const tActual = audioCtx.currentTime - tInicio;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Fondo en movimiento continuo
+      fondoX -= 2.5;
+      if (fondoX <= -canvas.width) fondoX = 0;
+      if (imgFondo.complete) {
+        ctx.drawImage(imgFondo, fondoX, 0, canvas.width, canvas.height);
+        ctx.drawImage(imgFondo, fondoX + canvas.width, 0, canvas.width, canvas.height);
+      }
+      ctx.fillStyle = 'rgba(230, 220, 195, 0.28)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const yAire = canvas.height * 0.36;
+      const yTierra = canvas.height * 0.74;
+      const xImpacto = canvas.width * 0.22;
+
+      // Carriles
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(53, 92, 125, 0.65)';
+      ctx.beginPath(); ctx.moveTo(0, yAire); ctx.lineTo(canvas.width, yAire); ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(158, 42, 43, 0.65)';
+      ctx.beginPath(); ctx.moveTo(0, yTierra); ctx.lineTo(canvas.width, yTierra); ctx.stroke();
+
+      // Puntos de golpeo
+      [{ y: yAire, c: '#355C7D' }, { y: yTierra, c: '#9E2A2B' }].forEach(z => {
+        ctx.beginPath();
+        ctx.arc(xImpacto, z.y, 26, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(230,220,195,0.85)';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = z.c;
+        ctx.stroke();
+      });
+
+      // Dibujar Jefe (El Inquisidor) a la derecha
+      if (spriteEnemigos) {
+        const sw = spriteEnemigos.width / 4;
+        const sh = spriteEnemigos.height;
+        const hJefe = canvas.height * 0.42;
+        const wJefe = hJefe * (sw / sh);
+        const flotar = Math.sin(tActual * 5) * 8;
+        ctx.drawImage(spriteEnemigos, sw * 3, 0, sw, sh, canvas.width - wJefe - 15, canvas.height * 0.35 + flotar, wJefe, hJefe);
+      }
+
+      // Dibujar Protagonista
+      if (tiempoPose > 0) tiempoPose--;
+      else { poseProta = 0; carrilProta = 'tierra'; }
+
+      const yProta = carrilProta === 'aire' ? yAire : yTierra;
+      if (spriteProta) {
+        const sw = spriteProta.width / 4;
+        const sh = spriteProta.height;
+        const hP = canvas.height * 0.34;
+        const wP = hP * (sw / sh);
+        ctx.drawImage(spriteProta, sw * poseProta, 0, sw, sh, xImpacto - wP * 0.72, yProta - hP * 0.55, wP, hP);
+      }
+
+      // Dibujar Enemigos y Obstáculos
+      const velocidad = canvas.width * 0.55;
+      notas.forEach(n => {
+        if (n.resuelta) return;
+        const dt = n.tiempo - tActual;
+        const nx = xImpacto + dt * velocidad;
+        const ny = n.carril === 'aire' ? yAire : yTierra;
+
+        if (dt < -0.22) {
+          n.resuelta = true;
+          if (n.tipo === 'enemigo') {
+            combo = 0;
+            vida = Math.max(0, vida - 12);
+            actualizarHUD();
+            if (vida <= 0) terminarPartida(false);
+          }
+          return;
+        }
+
+        if (nx < canvas.width + 80 && spriteEnemigos) {
+          const sw = spriteEnemigos.width / 4;
+          const sh = spriteEnemigos.height;
+          const hE = canvas.height * 0.24;
+          const wE = hE * (sw / sh);
+          let col = n.carril === 'aire' ? 1 : 0;
+          if (n.tipo === 'obstaculo') col = 2;
+          ctx.drawImage(spriteEnemigos, sw * col, 0, sw, sh, nx - wE / 2, ny - hE / 2, wE, hE);
+        }
+      });
+
+      // Onomatopeyas
+      ctx.font = "bold 28px 'Bangers', cursive";
+      textosFlotantes.forEach((t, i) => {
+        ctx.save();
+        ctx.globalAlpha = t.a;
+        ctx.strokeStyle = '#E6DCC3';
+        ctx.lineWidth = 5;
+        ctx.strokeText(t.txt, t.x, t.y);
+        ctx.fillStyle = t.color;
+        ctx.fillText(t.txt, t.x, t.y);
+        ctx.restore();
+        t.y -= 1.6;
+        t.a -= 0.025;
+        if (t.a <= 0) textosFlotantes.splice(i, 1);
+      });
+
+      if (tActual > 47 * BEAT) {
+        terminarPartida(true);
+        return;
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function comenzar() {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      puntos = 0; combo = 0; vida = 100;
+      actualizarHUD();
+      crearMapaRuta1();
+      document.getElementById('pantalla-menu').classList.remove('activa');
+      document.getElementById('modal-fin').style.display = 'none';
+      document.getElementById('pantalla-juego').classList.add('activa');
+      tInicio = audioCtx.currentTime;
+      jugando = true;
+      iniciarMusicaPrueba();
+      loop();
+    }
+
+    document.getElementById('btn-jugar').addEventListener('click', comenzar);
+    document.getElementById('btn-reintentar').addEventListener('click', comenzar);
+  </script>
+</body>
+</html>
