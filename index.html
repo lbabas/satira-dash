@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#1D3557">
   <link rel="manifest" href="manifest.json">
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <title>El flojo contra el mundo</title>
   <style>
     :root {
@@ -13,6 +13,7 @@
       --celeste: #457B9D;
       --rojo: #E63946;
       --amarillo: #FFB703;
+      --verde: #2A9D8F;
       --blanco: #F8F9FA;
       --oscuro: #14213D;
     }
@@ -62,9 +63,9 @@
       justify-content: center;
     }
 
-    /* PORTADA LIMPIA Y COLORIDA */
+    /* PORTADA LIMPIA */
     #pantalla-menu {
-      background: linear-gradient(rgba(20, 33, 61, 0.35), rgba(20, 33, 61, 0.65)), url('escenario1.jpg') center/cover;
+      background: linear-gradient(rgba(20, 33, 61, 0.35), rgba(20, 33, 61, 0.68)), url('escenario1.jpg') center/cover;
       flex-direction: column;
       justify-content: space-between;
       padding: 16px 24px;
@@ -101,7 +102,7 @@
       flex-wrap: wrap;
       gap: 10px;
       justify-content: center;
-      max-width: 760px;
+      max-width: 780px;
     }
     .btn {
       background: var(--blanco);
@@ -123,12 +124,12 @@
     .btn.peligro { background: var(--rojo); color: var(--blanco); }
     .btn.bloqueado { background: #CBD5E1; color: #64748B; }
 
-    /* MODALES */
+    /* MODALES Y CODEC MGS */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(20, 33, 61, 0.82);
+      background: rgba(20, 33, 61, 0.85);
       z-index: 60;
       align-items: center;
       justify-content: center;
@@ -191,7 +192,36 @@
       color: var(--azul);
     }
 
-    /* HUD MINIMALISTA ESTILO GALERÍA ARCADE */
+    /* PANTALLA CODEC ESTILO METAL GEAR */
+    .codec-box {
+      background: #0B192C;
+      color: #4ADE80;
+      border: 4px solid #4ADE80;
+      border-radius: 14px;
+      padding: 16px 20px;
+      max-width: 640px;
+      width: 100%;
+      font-family: 'Share Tech Mono', monospace;
+      text-align: left;
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.35);
+    }
+    .codec-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #4ADE80;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    .codec-texto {
+      font-size: 1rem;
+      line-height: 1.45;
+      min-height: 68px;
+      margin-bottom: 12px;
+      color: #ECFDF5;
+    }
+
+    /* HUD EN JUEGO */
     .hud-top {
       position: absolute;
       top: 8px;
@@ -210,43 +240,39 @@
       border-radius: 12px;
       padding: 4px 12px;
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       box-shadow: 0 3px 0 var(--oscuro);
     }
-    .corazones { color: var(--rojo); font-size: 1.2rem; letter-spacing: 2px; }
-    .val-banger { font-family: 'Bangers', cursive; font-size: 1.3rem; color: var(--azul); }
+    .corazones { color: var(--rojo); font-size: 1.15rem; letter-spacing: 2px; }
+    .val-banger { font-family: 'Bangers', cursive; font-size: 1.25rem; color: var(--azul); }
 
-    /* BARRA INFERIOR DE OBJETIVOS Y ESPECIAL */
-    .hud-bottom {
-      position: absolute;
-      bottom: 8px;
-      right: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 20;
-      pointer-events: none;
-    }
-    #btn-especial {
-      pointer-events: auto;
-      background: #CBD5E1;
-      color: #64748B;
-      border: 3px solid var(--oscuro);
+    .estado-sigilo {
+      padding: 4px 14px;
       border-radius: 12px;
-      box-shadow: 0 4px 0 var(--oscuro);
+      border: 3px solid var(--oscuro);
       font-family: 'Bangers', cursive;
-      font-size: 1.3rem;
-      padding: 8px 14px;
-      cursor: pointer;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      box-shadow: 0 3px 0 var(--oscuro);
     }
-    #btn-especial.listo {
-      background: var(--amarillo);
-      color: var(--oscuro);
-      animation: latido 0.5s infinite alternate;
+    .estado-sigilo.oculto { background: var(--verde); color: var(--blanco); }
+    .estado-sigilo.alerta { background: var(--rojo); color: var(--blanco); animation: parpadeo 0.35s infinite alternate; }
+    @keyframes parpadeo { from { opacity: 1; } to { opacity: 0.55; } }
+
+    .radar-bar {
+      width: 110px;
+      height: 10px;
+      background: #CBD5E1;
+      border: 2px solid var(--oscuro);
+      border-radius: 5px;
+      display: inline-block;
+      vertical-align: middle;
+      overflow: hidden;
     }
-    @keyframes latido {
-      from { transform: scale(1); }
-      to { transform: scale(1.07); }
+    #radar-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--celeste);
     }
 
     #barra-jefe {
@@ -265,7 +291,7 @@
       pointer-events: none;
     }
     .hp-track {
-      width: 210px;
+      width: 220px;
       height: 12px;
       background: #CBD5E1;
       border: 2px solid var(--oscuro);
@@ -277,14 +303,74 @@
       width: 100%;
       height: 100%;
       background: var(--rojo);
-      transition: width 0.1s;
     }
 
     #lienzo {
       width: 100%;
       height: 100%;
       display: block;
-      cursor: crosshair;
+    }
+
+    /* CONTROLES TÁCTILES TIPO ACCIÓN / SIGILO */
+    .controles-mgs {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .pad-mov {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      display: flex;
+      gap: 10px;
+      pointer-events: auto;
+    }
+    .pad-acc {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      pointer-events: auto;
+    }
+    .btn-ctrl {
+      background: rgba(248, 249, 250, 0.92);
+      color: var(--oscuro);
+      border: 3px solid var(--oscuro);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--oscuro);
+      font-family: 'Bangers', cursive;
+      font-size: 1.5rem;
+      padding: 14px 20px;
+      min-width: 72px;
+      text-align: center;
+    }
+    .btn-ctrl:active, .btn-ctrl.activo {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--oscuro);
+      background: var(--amarillo);
+    }
+    #btn-caja.activo {
+      background: var(--verde);
+      color: var(--blanco);
+    }
+    #btn-disparar {
+      background: var(--rojo);
+      color: var(--blanco);
+      font-size: 1.65rem;
+      padding: 16px 24px;
+    }
+    #btn-especial {
+      background: #CBD5E1;
+      color: #64748B;
+      font-size: 1.2rem;
+      padding: 10px 14px;
+    }
+    #btn-especial.listo {
+      background: var(--amarillo);
+      color: var(--oscuro);
     }
   </style>
 </head>
@@ -294,12 +380,12 @@
   <!-- PORTADA -->
   <section id="pantalla-menu" class="pantalla activa">
     <div class="titulo-box">
-      <div class="sub-tag">GALERÍA ARCADE • RÉCORD: <span id="txt-record">000000</span></div>
+      <div class="sub-tag">ESPIONAJE SATÍRICO 2D • RÉCORD: <span id="txt-record">000000</span></div>
       <h1>EL FLOJO CONTRA EL MUNDO</h1>
     </div>
 
     <div class="menu-grid">
-      <button id="btn-campana" class="btn primario">JUGAR CAMPAÑA</button>
+      <button id="btn-campana" class="btn primario">MISIÓN 1: INFILTRACIÓN</button>
       <button id="btn-libre" class="btn bloqueado">🔒 SELECCIÓN LIBRE</button>
       <button id="btn-subita" class="btn peligro">☠ MUERTE SÚBITA</button>
       <button id="btn-logros" class="btn">LOGROS</button>
@@ -312,14 +398,15 @@
     <div class="hud-top">
       <div class="pill">
         VIDAS: <span id="hud-vidas" class="corazones">♥♥♥</span> |
-        ARMA: <span id="hud-arma" class="val-banger">NV.1</span>
+        ARMA: <span id="hud-arma" class="val-banger">NV.1</span> |
+        LIBROS: <span id="hud-libros" class="val-banger">0/6</span>
       </div>
+
+      <div id="hud-estado" class="estado-sigilo oculto">SIGILO OK</div>
+
       <div class="pill">
-        OBJETIVOS: <span id="hud-obj" class="val-banger">0 / 12</span> |
-        LIBROS: <span id="hud-libros" class="val-banger">0/8</span>
-      </div>
-      <div class="pill">
-        PUNTOS: <span id="hud-puntos" class="val-banger">000000</span>
+        AVANCE: <div class="radar-bar"><div id="radar-fill"></div></div> |
+        PTS: <span id="hud-puntos" class="val-banger">000000</span>
       </div>
     </div>
 
@@ -330,20 +417,42 @@
 
     <canvas id="lienzo"></canvas>
 
-    <div class="hud-bottom">
-      <div class="pill">COMBO <span id="hud-combo" class="val-banger">x0</span></div>
-      <button id="btn-especial">⚡ ESPECIAL (0/8)</button>
+    <!-- CONTROLES TÁCTILES -->
+    <div class="controles-mgs">
+      <div class="pad-mov">
+        <button id="btn-izq" class="btn-ctrl">◀</button>
+        <button id="btn-der" class="btn-ctrl">▶</button>
+      </div>
+      <div class="pad-acc">
+        <button id="btn-especial" class="btn-ctrl">⚡ ESPECIAL (0/6)</button>
+        <button id="btn-caja" class="btn-ctrl">📦 CAJA</button>
+        <button id="btn-disparar" class="btn-ctrl">💥 DISPARAR</button>
+      </div>
     </div>
   </section>
+
+  <!-- MODAL CODEC (TRANSMISIÓN DE RADIO) -->
+  <div id="modal-codec" class="modal-overlay">
+    <div class="codec-box">
+      <div class="codec-header">
+        <span>FREQ 140.85 • RADIO INDEPENDIENTE</span>
+        <span>[CODEC]</span>
+      </div>
+      <div id="codec-mensaje" class="codec-texto"></div>
+      <div style="text-align:right;">
+        <button id="btn-codec-ok" class="btn primario">CONTINUAR MISIÓN ▶</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL CAMPAÑA -->
   <div id="modal-campana" class="modal-overlay">
     <div class="panel-modal">
-      <h2>RUTA 1: LA CACERÍA LITERARIA</h2>
+      <h2>OPERACIÓN: CALLEJÓN LITERARIO</h2>
       <div class="caja-info">
-        Los censuradores se esconden en las ventanas, balcones y puertas del barrio.<br>
-        • <strong>Toca directamente sobre ellos</strong> para dispararles con tu megáfono.<br>
-        • <strong>Toca los Libros y Cafés</strong> que caen para mejorar tu arma y ganar vidas antes de enfrentar al <strong>Inquisidor</strong>.
+        Avanza hasta el final de la calle sin ser descubierto.<br>
+        • Evita los <strong>conos de visión</strong> de los guardias o usa <strong>📦 CAJA</strong> para camuflarte.<br>
+        • Recoge al menos <strong>6 Libros Clásicos</strong> en el camino para romper el blindaje de <strong>El Inquisidor</strong> al final.
       </div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <button id="btn-normal" class="btn primario">NORMAL (3 VIDAS)</button>
@@ -356,7 +465,7 @@
   <!-- MODAL LOGROS -->
   <div id="modal-logros" class="modal-overlay">
     <div class="panel-modal">
-      <h2>VITRINA DE LOGROS</h2>
+      <h2>EXPEDIENTE DE LOGROS</h2>
       <div id="grid-logros" class="grid-logros"></div>
       <button class="btn cerrar-modal">CERRAR</button>
     </div>
@@ -365,12 +474,12 @@
   <!-- MODAL AYUDA -->
   <div id="modal-ayuda" class="modal-overlay">
     <div class="panel-modal">
-      <h2>CÓMO JUGAR (ESTILO GALERÍA)</h2>
+      <h2>MANUAL TÁCTICO (MGS ARCADE)</h2>
       <div class="caja-info">
-        • <strong>Apuntar y Disparar:</strong> Toca la pantalla justo encima de los enemigos que se asoman por las ventanas, puertas o azoteas.<br>
-        • <strong>Bloquear Ataques:</strong> Si un enemigo o el Jefe te lanza un sello rojo volando hacia ti, <strong>tócalo en el aire para destruirlo</strong> antes de que te golpee.<br>
-        • <strong>Cuidado con las Pilas Amarillas:</strong> Si aparece una pila con cinta de peligro, <strong>no le dispares</strong> (rebota el tiro); espera a que se esconda.<br>
-        • <strong>Recoger Mejoras:</strong> Toca los <strong>Libros</strong> (mejoran tu disparo y debilitan al jefe) y <strong>Cafés</strong> (+1 vida).
+        • <strong>Avanzar / Retroceder (◀ ▶):</strong> Muévete libremente por la calle hacia la derecha hasta llegar al Jefe.<br>
+        • <strong>Sigilo y Conos de Visión:</strong> Los guardias y lupas tienen un haz de luz. Si te ven, sonará la alarma <strong>[!]</strong> y dispararán.<br>
+        • <strong>📦 CAJA (Camuflaje):</strong> Toca para meterte dentro de una pila de libros. Mientras no te muevas, eres invisible para los guardias.<br>
+        • <strong>💥 DISPARAR:</strong> Elimina guardias y lupas a distancia. Si los eliminas sin activar alarma, ganas bono de <strong>Baja Sigilosa</strong>.
       </div>
       <button class="btn cerrar-modal">¡ENTENDIDO!</button>
     </div>
@@ -379,26 +488,26 @@
   <!-- MODAL FIN -->
   <div id="modal-fin" class="modal-overlay">
     <div class="panel-modal">
-      <h2 id="fin-titulo">¡NIVEL COMPLETADO!</h2>
+      <h2 id="fin-titulo">MISIÓN CUMPLIDA</h2>
       <p id="fin-texto" style="margin:12px 0;font-weight:700;"></p>
       <div style="display:flex;gap:10px;justify-content:center;">
-        <button id="btn-reintentar" class="btn primario">JUGAR DE NUEVO</button>
+        <button id="btn-reintentar" class="btn primario">REPETIR MISIÓN</button>
         <button id="btn-portada" class="btn">PORTADA</button>
       </div>
     </div>
   </div>
 
   <script>
-    const SAVE_KEY = 'flojo_galeria_v1';
+    const SAVE_KEY = 'flojo_mgs_v1';
     const LOGROS = [
-      { id: 'ruta1', nombre: 'Puntería Literaria', desc: 'Vence al Inquisidor en la Ruta 1.' },
-      { id: 'libros', nombre: 'Biblioteca Salvada', desc: 'Recoge 10 o más libros en una partida.' },
-      { id: 'fiebre', nombre: 'Modo Fiebre', desc: 'Llega a 10 de combo sin fallar.' },
-      { id: 'intocable', nombre: 'Intocable', desc: 'Supera la ruta sin perder ni una vida.' },
-      { id: 'subita', nombre: 'Reflejos de Acero', desc: 'Gana en modo Muerte Súbita.' }
+      { id: 'mision1', nombre: 'Agente Literario', desc: 'Completa la Misión 1 y vence al Inquisidor.' },
+      { id: 'fantasma', nombre: 'Sombra del Callejón', desc: 'Llega al Jefe sin activar ninguna alarma [!].' },
+      { id: 'libros', nombre: 'Rescate Completo', desc: 'Reúne los 6 libros clásicos del nivel.' },
+      { id: 'intocable', nombre: 'Intocable', desc: 'Supera la misión sin recibir ni un disparo.' },
+      { id: 'subita', nombre: 'Espía Legendario', desc: 'Completa la misión en Muerte Súbita.' }
     ];
 
-    let datos = JSON.parse(localStorage.getItem(SAVE_KEY)) || { record: 0, ruta1: false, logros: {} };
+    let datos = JSON.parse(localStorage.getItem(SAVE_KEY)) || { record: 0, mision1: false, logros: {} };
     function guardar() {
       localStorage.setItem(SAVE_KEY, JSON.stringify(datos));
       pintarPortada();
@@ -409,10 +518,10 @@
     function pintarPortada() {
       document.getElementById('txt-record').textContent = String(datos.record).padStart(6, '0');
       const btnL = document.getElementById('btn-libre');
-      if (datos.ruta1) {
+      if (datos.mision1) {
         btnL.classList.remove('bloqueado');
         btnL.classList.add('primario');
-        btnL.textContent = 'SELECCIÓN LIBRE (RUTA 1)';
+        btnL.textContent = 'SELECCIÓN LIBRE (MISIÓN 1)';
       }
       const g = document.getElementById('grid-logros');
       g.innerHTML = '';
@@ -423,7 +532,7 @@
     }
     pintarPortada();
 
-    // RECORTE TRANSPARENTE DE FONDO BLANCO
+    // RECORTE DE SPRITES LIMPIOS
     function cargarSprite(src, cb) {
       const img = new Image();
       img.src = src;
@@ -448,7 +557,7 @@
     cargarSprite('heroe.jpg', r => sprHeroe = r);
     cargarSprite('villanos1.jpg', r => sprVillanos = r);
 
-    // AUDIO ARCADE LIMPIO
+    // SONIDO RETRO + EFECTO ALERTA MGS '!'
     let audioCtx, musicLoop;
     function beep(f, type, dur, vol, endF = 0) {
       if (!audioCtx) return;
@@ -463,90 +572,128 @@
       o.start(); o.stop(audioCtx.currentTime + dur);
     }
 
-    function iniciarMusica() {
-      clearInterval(musicLoop);
-      const seq = [261.6, 329.6, 392.0, 329.6, 293.6, 349.2, 440.0, 349.2];
-      let i = 0;
-      musicLoop = setInterval(() => {
-        if (!activo) return;
-        const n = seq[i % seq.length];
-        beep(n / 2, 'triangle', 0.2, 0.06);
-        if (i % 2 === 0) beep(100, 'sine', 0.08, 0.14, 45);
-        if (i % 2 === 1) beep(n * 2, 'sine', 0.12, 0.05);
-        i++;
-      }, 280);
+    function sonidoAlertaMGS() {
+      beep(880, 'sawtooth', 0.08, 0.25);
+      setTimeout(() => beep(1180, 'sawtooth', 0.18, 0.28), 80);
     }
 
-    // MOTOR DE GALERÍA DE TIRO (VISTA FIJA)
+    function iniciarMusica() {
+      clearInterval(musicLoop);
+      const sigiloNotas = [146.8, 174.6, 164.8, 130.8];
+      const alertaNotas = [293.6, 349.2, 329.6, 392.0, 293.6, 440.0];
+      let step = 0;
+      musicLoop = setInterval(() => {
+        if (!activo || pausadoCodec) return;
+        if (modoAlerta > 0) {
+          const n = alertaNotas[step % alertaNotas.length];
+          beep(n / 2, 'sawtooth', 0.14, 0.09);
+          if (step % 2 === 0) beep(95, 'sine', 0.08, 0.18, 40);
+        } else {
+          const n = sigiloNotas[step % sigiloNotas.length];
+          beep(n / 2, 'triangle', 0.25, 0.05);
+        }
+        step++;
+      }, 240);
+    }
+
+    // MOTOR DE JUEGO DE AVANCE LATERAL + SIGILO
     const canvas = document.getElementById('lienzo');
     const ctx = canvas.getContext('2d');
     function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     window.addEventListener('resize', resize);
     resize();
 
-    // Puntos exactos de ventanas, puertas, balcones y azoteas de escenario1.jpg (en %)
-    const ESCONDITES = [
-      { x: 0.12, y: 0.72, nombre: 'Puerta Izq' },
-      { x: 0.22, y: 0.72, nombre: 'Escalera' },
-      { x: 0.34, y: 0.44, nombre: 'Ventana Amarilla' },
-      { x: 0.48, y: 0.44, nombre: 'Ventana Azul 1' },
-      { x: 0.59, y: 0.44, nombre: 'Ventana Azul 2' },
-      { x: 0.54, y: 0.72, nombre: 'Librería' },
-      { x: 0.79, y: 0.44, nombre: 'Balcón Derecho' },
-      { x: 0.79, y: 0.72, nombre: 'Portón Derecho' },
-      { x: 0.28, y: 0.20, nombre: 'Azotea Izq' },
-      { x: 0.65, y: 0.20, nombre: 'Azotea Der' }
-    ];
-
+    const LARGO_MUNDO = 3600; // Longitud total de la calle antes del Jefe
     let activo = false;
+    let pausadoCodec = false;
+    let accionCodec = null;
     let modo = 'normal';
     let vidas = 3;
     let danoRecibido = false;
+    let huboAlerta = false;
     let puntos = 0;
-    let combo = 0;
-    let derrotados = 0;
-    const META_OBJETIVOS = 12;
+    let sigiloCombo = 0;
     let libros = 0;
     let nivelArma = 1;
-    let fiebre = 0;
+    let modoAlerta = 0; // Temporizador de estado de alerta [!]
 
-    let poseHeroe = 0; // 0: listo, 1: disparando, 2: mareado
-    let timerHeroe = 0;
-    let mira = { x: 0, y: 0, timer: 0 };
-
-    let objetivos = [];    // Enemigos asomados en ventanas/puertas
-    let proyectiles = [];  // Ataques enemigos volando hacia la pantalla (interceptables)
-    let pickups = [];      // Libros y Cafés tocables
-    let efectos = [];      // Ondas de disparo y textos
-    let spawnCooldown = 0;
+    let camX = 0;
     let shake = 0;
+
+    let jugador = {
+      x: 140,
+      dir: 1, // 1 derecha, -1 izquierda
+      movIzq: false,
+      movDer: false,
+      enCaja: false,
+      pose: 0,
+      poseTimer: 0,
+      invuln: 0,
+      cooldown: 0
+    };
+
+    let guardias = [];
+    let drones = [];
+    let balas = [];
+    let balasEnemigas = [];
+    let pickups = [];
+    let efectos = [];
 
     let jefe = {
       activo: false,
-      x: 0.5, y: 0.35,
-      destX: 0.5, destY: 0.35,
-      hp: 100, maxHp: 100,
+      x: 3420,
+      dir: -1,
+      hp: 100,
+      maxHp: 100,
       blindado: false,
-      timerMov: 0,
-      timerTiro: 0,
+      timerTiro: 60,
       flash: 0
     };
+
+    function pisoY() { return canvas.height * 0.86; }
+
+    function mostrarCodec(textoMsg, callback) {
+      pausadoCodec = true;
+      accionCodec = callback;
+      document.getElementById('codec-mensaje').textContent = textoMsg;
+      document.getElementById('modal-codec').classList.add('abierto');
+      beep(660, 'sine', 0.08, 0.15);
+      setTimeout(() => beep(880, 'sine', 0.12, 0.15), 110);
+    }
+
+    document.getElementById('btn-codec-ok').addEventListener('click', () => {
+      document.getElementById('modal-codec').classList.remove('abierto');
+      pausadoCodec = false;
+      if (accionCodec) accionCodec();
+    });
 
     function actualizarHUD() {
       document.getElementById('hud-vidas').textContent = '♥'.repeat(Math.max(0, vidas));
       document.getElementById('hud-arma').textContent = `NV.${nivelArma}`;
-      document.getElementById('hud-obj').textContent = `${Math.min(META_OBJETIVOS, derrotados)} / ${META_OBJETIVOS}`;
-      document.getElementById('hud-libros').textContent = `${libros}/8`;
+      document.getElementById('hud-libros').textContent = `${libros}/6`;
       document.getElementById('hud-puntos').textContent = String(puntos).padStart(6, '0');
-      document.getElementById('hud-combo').textContent = `x${combo}`;
+      const pct = Math.min(100, Math.floor((jugador.x / (LARGO_MUNDO - 350)) * 100));
+      document.getElementById('radar-fill').style.width = `${pct}%`;
+
+      const est = document.getElementById('hud-estado');
+      if (modoAlerta > 0) {
+        est.textContent = `¡ALERTA! (${Math.ceil(modoAlerta / 60)}s)`;
+        est.className = 'estado-sigilo alerta';
+      } else if (jugador.enCaja) {
+        est.textContent = 'CAMUFLADO (CAJA)';
+        est.className = 'estado-sigilo oculto';
+      } else {
+        est.textContent = 'INFILTRACIÓN OK';
+        est.className = 'estado-sigilo oculto';
+      }
 
       const btnE = document.getElementById('btn-especial');
-      if (combo >= 8) {
+      if (sigiloCombo >= 6) {
         btnE.classList.add('listo');
-        btnE.textContent = '⚡ ¡ONDA MASIVA!';
+        btnE.textContent = '⚡ ¡ONDA TOTAL!';
       } else {
         btnE.classList.remove('listo');
-        btnE.textContent = `⚡ ESPECIAL (${combo}/8)`;
+        btnE.textContent = `⚡ ESPECIAL (${sigiloCombo}/6)`;
       }
 
       if (jefe.activo) {
@@ -561,244 +708,200 @@
     }
 
     function texto(txt, x, y, color = '#FFB703') {
-      efectos.push({ tipo: 'txt', txt, x, y, color, vida: 1 });
+      efectos.push({ txt, x, y, color, vida: 1 });
     }
 
-    function recibirGolpe() {
-      if (fiebre > 0) return;
+    function poblarNivel() {
+      guardias = [];
+      drones = [];
+      pickups = [];
+
+      // Guardias patrullando con conos de visión a lo largo de la calle
+      const posicionesGuardias = [620, 1080, 1520, 1980, 2450, 2880];
+      posicionesGuardias.forEach((gx, idx) => {
+        guardias.push({
+          x: gx,
+          minX: gx - 130,
+          maxX: gx + 130,
+          dir: idx % 2 === 0 ? -1 : 1,
+          hp: modo === 'normal' ? 20 : 30,
+          tiroTimer: 50,
+          flash: 0
+        });
+      });
+
+      // Lupas voladoras (drones de vigilancia aérea con haz hacia abajo)
+      const posicionesDrones = [850, 1320, 1780, 2240, 2680];
+      posicionesDrones.forEach((dx, idx) => {
+        drones.push({
+          x: dx,
+          baseX: dx,
+          fase: idx * 1.4,
+          hp: 10,
+          flash: 0
+        });
+      });
+
+      // 6 Libros clásicos y 2 Cafés distribuidos en puntos estratégicos
+      [500, 960, 1420, 1890, 2350, 2780].forEach(lx => {
+        pickups.push({ tipo: 'libro', x: lx });
+      });
+      [1200, 2150].forEach(cx => {
+        pickups.push({ tipo: 'cafe', x: cx });
+      });
+    }
+
+    function activarAlerta(xOrigen) {
+      huboAlerta = true;
+      if (modoAlerta <= 0) {
+        sonidoAlertaMGS();
+        texto('!', xOrigen, pisoY() - 130, '#E63946');
+      }
+      modoAlerta = 260; // ~4.3 segundos de alerta
+      actualizarHUD();
+    }
+
+    function danarJugador() {
+      if (jugador.invuln > 0) return;
       vidas--;
       danoRecibido = true;
-      combo = 0;
-      poseHeroe = 2;
-      timerHeroe = 28;
-      shake = 16;
+      sigiloCombo = 0;
+      jugador.enCaja = false;
+      document.getElementById('btn-caja').classList.remove('activo');
+      jugador.invuln = 85;
+      jugador.pose = 2;
+      jugador.poseTimer = 28;
+      shake = 15;
       beep(110, 'sawtooth', 0.28, 0.3, 50);
-      texto('¡TE DIERON!', canvas.width * 0.5, canvas.height * 0.5, '#E63946');
+      texto('¡HERIDO!', jugador.x, pisoY() - 110, '#E63946');
       actualizarHUD();
       if (vidas <= 0) terminar(false);
     }
 
-    // DISPARO DIRECTO DONDE TOCAS LA PANTALLA
-    function dispararEn(tx, ty) {
-      if (!activo) return;
-      poseHeroe = 1;
-      timerHeroe = 12;
-      mira = { x: tx, y: ty, timer: 12 };
-      beep(580, 'triangle', 0.08, 0.18, 240);
+    // ACCIONES DEL JUGADOR
+    function disparar() {
+      if (!activo || pausadoCodec || jugador.cooldown > 0) return;
+      jugador.enCaja = false;
+      document.getElementById('btn-caja').classList.remove('activo');
+      jugador.cooldown = 14;
+      jugador.pose = 1;
+      jugador.poseTimer = 12;
+      beep(560, 'triangle', 0.08, 0.18, 220);
 
-      // Onda visual desde el megáfono del protagonista hasta el toque
-      efectos.push({
-        tipo: 'rayo',
-        x1: canvas.width * 0.11,
-        y1: canvas.height * 0.78,
-        x2: tx,
-        y2: ty,
-        vida: 1
-      });
-
-      const radioGolpe = nivelArma === 1 ? 46 : (nivelArma === 2 ? 62 : 78);
       const dano = nivelArma === 1 ? 10 : (nivelArma === 2 ? 15 : 22);
-      let acertoAlgo = false;
+      balas.push({
+        x: jugador.x + jugador.dir * 38,
+        y: pisoY() - 56,
+        vx: jugador.dir * 12,
+        vy: 0,
+        dano,
+        especial: false
+      });
 
-      // 1. Interceptar proyectiles enemigos en el aire
-      for (let i = proyectiles.length - 1; i >= 0; i--) {
-        const p = proyectiles[i];
-        if (Math.hypot(tx - p.x, ty - p.y) <= radioGolpe + p.r) {
-          proyectiles.splice(i, 1);
-          puntos += 100;
-          combo++;
-          acertoAlgo = true;
-          beep(740, 'sine', 0.08, 0.18, 920);
-          texto('¡BLOQUEADO!', p.x, p.y - 15, '#457B9D');
-        }
+      // En Nv.2 y Nv.3 también dispara en diagonal hacia arriba para derribar lupas voladoras
+      if (nivelArma >= 2) {
+        balas.push({
+          x: jugador.x + jugador.dir * 35,
+          y: pisoY() - 62,
+          vx: jugador.dir * 11,
+          vy: -4.2,
+          dano: 10,
+          especial: false
+        });
       }
+    }
 
-      // 2. Recoger libros o cafés tocándolos
-      for (let i = pickups.length - 1; i >= 0; i--) {
-        const pk = pickups[i];
-        if (Math.hypot(tx - pk.x, ty - pk.y) <= radioGolpe + 22) {
-          pickups.splice(i, 1);
-          acertoAlgo = true;
-          combo++;
-          if (pk.tipo === 'libro') {
-            libros++;
-            puntos += 200;
-            if (libros >= 4 && nivelArma < 2) {
-              nivelArma = 2;
-              texto('¡ONDA NV.2!', pk.x, pk.y - 25, '#FFB703');
-            } else if (libros >= 8 && nivelArma < 3) {
-              nivelArma = 3;
-              texto('¡ONDA NV.3!', pk.x, pk.y - 25, '#FFB703');
-            } else {
-              texto('+1 LIBRO', pk.x, pk.y - 20, '#457B9D');
-            }
-            if (libros >= 10) darLogro('libros');
-          } else {
-            vidas++;
-            puntos += 300;
-            texto('+1 VIDA (CAFÉ)', pk.x, pk.y - 20, '#E63946');
-          }
-          beep(660, 'sine', 0.12, 0.2, 980);
-        }
-      }
+    function dispararEspecial() {
+      if (!activo || pausadoCodec || sigiloCombo < 6) return;
+      sigiloCombo = 0;
+      jugador.enCaja = false;
+      document.getElementById('btn-caja').classList.remove('activo');
+      shake = 16;
+      beep(240, 'sawtooth', 0.35, 0.3, 740);
+      texto('¡ONDA LITERARIA EXPANSIVA!', jugador.x, pisoY() - 130, '#FFB703');
 
-      // 3. Golpear enemigos asomados
-      for (let i = objetivos.length - 1; i >= 0; i--) {
-        const o = objetivos[i];
-        if (Math.hypot(tx - o.x, ty - o.y) <= radioGolpe + 34) {
-          acertoAlgo = true;
-          if (o.tipo === 'trampa') {
-            // Pila con cinta amarilla: no disparar
-            beep(130, 'sawtooth', 0.15, 0.25);
-            texto('¡CINTA DE PELIGRO! NO DISPARES', o.x, o.y - 35, '#E63946');
-            recibirGolpe();
-            objetivos.splice(i, 1);
-            return;
-          }
-          o.hp -= dano;
-          o.flash = 6;
-          if (o.hp <= 0) {
-            objetivos.splice(i, 1);
-            derrotados++;
-            puntos += 250;
-            combo++;
-            beep(360, 'square', 0.1, 0.2, 160);
-            texto('¡ES VÍCTOR HUGO!', o.x, o.y - 30, '#FFB703');
-
-            // Soltar libro o café al derrotarlo
-            if (Math.random() < 0.72) {
-              pickups.push({
-                tipo: Math.random() < 0.25 ? 'cafe' : 'libro',
-                x: o.x,
-                y: o.y,
-                vy: 1.4
-              });
-            }
-          }
-        }
-      }
-
-      // 4. Golpear al Jefe si está activo
-      if (jefe.activo) {
-        const jx = jefe.x * canvas.width;
-        const jy = jefe.y * canvas.height;
-        if (Math.hypot(tx - jx, ty - jy) <= radioGolpe + 52) {
-          acertoAlgo = true;
-          const danoFinal = jefe.blindado ? Math.ceil(dano * 0.45) : dano;
-          jefe.hp -= danoFinal;
-          jefe.flash = 6;
-          puntos += 120;
-          combo++;
-          beep(300, 'sawtooth', 0.08, 0.2, 130);
-          if (jefe.hp <= 0) {
-            terminar(true);
-            return;
-          }
-        }
-      }
-
-      if (combo >= 10 && fiebre <= 0) {
-        fiebre = 300;
-        darLogro('fiebre');
-        texto('¡MODO FIEBRE INVENCIBLE!', canvas.width * 0.5, canvas.height * 0.28, '#FFB703');
-      }
-      if (!acertoAlgo) combo = 0;
+      balas.push({
+        x: jugador.x + jugador.dir * 40,
+        y: pisoY() - 75,
+        vx: jugador.dir * 13,
+        vy: 0,
+        dano: 55,
+        especial: true
+      });
       actualizarHUD();
     }
 
-    // ATAQUE ESPECIAL: LIMPIA TODA LA PANTALLA
-    function activarEspecial() {
-      if (!activo || combo < 8) return;
-      combo = 0;
-      shake = 18;
-      beep(240, 'sawtooth', 0.35, 0.3, 760);
-      texto('¡ONDA LITERARIA TOTAL!', canvas.width * 0.5, canvas.height * 0.4, '#FFB703');
-
-      proyectiles = [];
-      objetivos.forEach(o => {
-        if (o.tipo !== 'trampa') {
-          derrotados++;
-          puntos += 250;
-        }
-      });
-      objetivos = [];
-      if (jefe.activo) {
-        jefe.hp -= jefe.blindado ? 45 : 75;
-        jefe.flash = 10;
-        if (jefe.hp <= 0) { terminar(true); return; }
+    function toggleCaja() {
+      if (!activo || pausadoCodec) return;
+      jugador.enCaja = !jugador.enCaja;
+      const btn = document.getElementById('btn-caja');
+      if (jugador.enCaja) {
+        btn.classList.add('activo');
+        beep(300, 'sine', 0.07, 0.14, 200);
+        texto('CAMUFLADO', jugador.x, pisoY() - 95, '#2A9D8F');
+      } else {
+        btn.classList.remove('activo');
       }
       actualizarHUD();
     }
 
-    canvas.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      dispararEn(e.clientX - rect.left, e.clientY - rect.top);
+    // Controles táctiles
+    const btnIzq = document.getElementById('btn-izq');
+    const btnDer = document.getElementById('btn-der');
+
+    btnIzq.addEventListener('pointerdown', e => { e.preventDefault(); jugador.movIzq = true; jugador.dir = -1; });
+    btnIzq.addEventListener('pointerup', () => jugador.movIzq = false);
+    btnIzq.addEventListener('pointerleave', () => jugador.movIzq = false);
+
+    btnDer.addEventListener('pointerdown', e => { e.preventDefault(); jugador.movDer = true; jugador.dir = 1; });
+    btnDer.addEventListener('pointerup', () => jugador.movDer = false);
+    btnDer.addEventListener('pointerleave', () => jugador.movDer = false);
+
+    document.getElementById('btn-caja').addEventListener('pointerdown', e => { e.preventDefault(); toggleCaja(); });
+    document.getElementById('btn-disparar').addEventListener('pointerdown', e => { e.preventDefault(); disparar(); });
+    document.getElementById('btn-especial').addEventListener('pointerdown', e => { e.preventDefault(); dispararEspecial(); });
+
+    // Teclado PC
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'a') { jugador.movIzq = true; jugador.dir = -1; }
+      if (e.key === 'ArrowRight' || e.key === 'd') { jugador.movDer = true; jugador.dir = 1; }
+      if (e.key === 'ArrowDown' || e.key === 's') toggleCaja();
+      if (e.key === ' ' || e.key === 'z') disparar();
+      if (e.key === 'x') dispararEspecial();
     });
-    document.getElementById('btn-especial').addEventListener('pointerdown', e => {
-      e.stopPropagation();
-      e.preventDefault();
-      activarEspecial();
+    window.addEventListener('keyup', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'a') jugador.movIzq = false;
+      if (e.key === 'ArrowRight' || e.key === 'd') jugador.movDer = false;
     });
-
-    // APARICIÓN DE ENEMIGOS EN VENTANAS Y PUERTAS
-    function aparecerEnemigo() {
-      const libres = ESCONDITES.filter(esc =>
-        !objetivos.some(o => Math.hypot(o.rx - esc.x, o.ry - esc.y) < 0.05)
-      );
-      if (libres.length === 0) return;
-
-      const lugar = libres[Math.floor(Math.random() * libres.length)];
-      const r = Math.random();
-      let tipo = 'libro_malo';
-      let hp = 10;
-      if (lugar.y < 0.30) {
-        tipo = 'lupa'; // En azoteas salen lupas voladoras
-        hp = 10;
-      } else if (r < 0.25) {
-        tipo = 'trampa'; // Pila con cinta amarilla (no disparar)
-        hp = 999;
-      } else if (r < 0.55) {
-        tipo = 'lupa';
-        hp = 10;
-      }
-
-      const duracion = modo === 'normal' ? 150 : 115; // Tiempo visible antes de dispararte
-      objetivos.push({
-        tipo,
-        rx: lugar.x,
-        ry: lugar.y,
-        x: lugar.x * canvas.width,
-        y: lugar.y * canvas.height,
-        hp,
-        timer: duracion,
-        maxTimer: duracion,
-        flash: 0
-      });
-    }
 
     function terminar(victoria) {
       activo = false;
       clearInterval(musicLoop);
       if (puntos > datos.record) datos.record = puntos;
       if (victoria) {
-        datos.ruta1 = true;
-        darLogro('ruta1');
+        datos.mision1 = true;
+        darLogro('mision1');
+        if (!huboAlerta) darLogro('fantasma');
+        if (libros >= 6) darLogro('libros');
         if (!danoRecibido) darLogro('intocable');
         if (modo === 'subita') darLogro('subita');
       }
       guardar();
 
-      document.getElementById('fin-titulo').textContent = victoria ? '¡BARRIO LIBERADO!' : '¡TE ATRAPARON!';
+      document.getElementById('fin-titulo').textContent = victoria ? '¡MISIÓN CUMPLIDA!' : '¡CAPTURADO!';
       document.getElementById('fin-texto').innerHTML = victoria
-        ? `Derrotaste al Inquisidor en el duelo final.<br>Puntaje: ${puntos} pts • Libros salvados: ${libros}`
-        : `Los sellos de censura te alcanzaron.<br>Puntaje: ${puntos} pts • Objetivos: ${derrotados}/${META_OBJETIVOS}`;
+        ? `Neutralizaste al Inquisidor al final del callejón.<br>Puntaje: ${puntos} pts • Libros rescatados: ${libros}/6`
+        : `Los guardias de la censura te detuvieron.<br>Puntaje: ${puntos} pts • Avance: ${Math.floor((jugador.x / LARGO_MUNDO) * 100)}%`;
       document.getElementById('modal-fin').classList.add('abierto');
     }
 
     // BUCLE PRINCIPAL
     function loop() {
       if (!activo) return;
+      if (pausadoCodec) {
+        requestAnimationFrame(loop);
+        return;
+      }
 
       ctx.save();
       if (shake > 0) {
@@ -809,154 +912,67 @@
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // 1. Escenario fijo limpio
+      // Movimiento del jugador controlado por ti
+      const vel = 4.6;
+      const seMueve = jugador.movIzq || jugador.movDer;
+      if (jugador.movIzq) jugador.x -= vel;
+      if (jugador.movDer) jugador.x += vel;
+
+      const minX = jefe.activo ? LARGO_MUNDO - canvas.width + 60 : 60;
+      const maxX = jefe.activo ? LARGO_MUNDO - 180 : LARGO_MUNDO - 260;
+      jugador.x = Math.max(minX, Math.min(maxX, jugador.x));
+
+      // Cámara siguiendo al jugador
+      const targetCam = jefe.activo
+        ? LARGO_MUNDO - canvas.width
+        : Math.max(0, Math.min(LARGO_MUNDO - canvas.width, jugador.x - canvas.width * 0.30));
+      camX += (targetCam - camX) * 0.14;
+
+      if (jugador.cooldown > 0) jugador.cooldown--;
+      if (jugador.poseTimer > 0) jugador.poseTimer--;
+      else jugador.pose = 0;
+      if (jugador.invuln > 0) jugador.invuln--;
+      if (modoAlerta > 0) {
+        modoAlerta--;
+        if (modoAlerta === 0) actualizarHUD();
+      }
+
+      // 1. Dibujar fondo repetido a lo largo de la calle
       if (bgImg.complete) {
-        ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
-      }
-
-      if (fiebre > 0) fiebre--;
-
-      // 2. Generar enemigos en ventanas hasta alcanzar la meta para el Jefe
-      if (!jefe.activo) {
-        spawnCooldown--;
-        if (spawnCooldown <= 0 && objetivos.length < 4) {
-          aparecerEnemigo();
-          spawnCooldown = modo === 'normal' ? 68 : 50;
-        }
-        if (derrotados >= META_OBJETIVOS) {
-          jefe.activo = true;
-          objetivos = [];
-          jefe.x = 0.72;
-          jefe.y = 0.35;
-          jefe.blindado = libros < 8;
-          jefe.maxHp = jefe.blindado ? 260 : 150;
-          jefe.hp = jefe.maxHp;
-          jefe.timerMov = 40;
-          jefe.timerTiro = 75;
-          beep(160, 'sawtooth', 0.35, 0.25, 80);
-          texto(jefe.blindado ? '¡JEFE BLINDADO (POCOS LIBROS)!' : '¡EL INQUISIDOR APARECE!', canvas.width * 0.5, canvas.height * 0.25, '#E63946');
-          actualizarHUD();
+        const anchoTile = canvas.width;
+        const inicioTile = Math.floor(camX / anchoTile) * anchoTile;
+        for (let tx = inicioTile; tx < camX + canvas.width + anchoTile; tx += anchoTile) {
+          ctx.drawImage(bgImg, tx - camX, 0, anchoTile, canvas.height);
         }
       }
 
-      // 3. Dibujar enemigos asomados en ventanas/puertas
-      for (let i = objetivos.length - 1; i >= 0; i--) {
-        const o = objetivos[i];
-        o.x = o.rx * canvas.width;
-        o.y = o.ry * canvas.height;
-        o.timer--;
-        if (o.flash > 0) o.flash--;
-
-        if (sprVillanos) {
-          const sw = sprVillanos.width / 4;
-          const sh = sprVillanos.height;
-          const col = o.tipo === 'libro_malo' ? 0 : (o.tipo === 'lupa' ? 1 : 2);
-          const h = canvas.height * 0.16;
-          const w = h * (sw / sh);
-          ctx.save();
-          if (o.flash > 0) ctx.globalAlpha = 0.45;
-          ctx.drawImage(sprVillanos, sw * col, 0, sw, sh, o.x - w / 2, o.y - h / 2, w, h);
-          ctx.restore();
-        }
-
-        // Indicador circular de advertencia antes de que el enemigo dispare
-        if (o.tipo !== 'trampa') {
-          const pct = 1 - (o.timer / o.maxTimer);
-          ctx.beginPath();
-          ctx.arc(o.x, o.y - canvas.height * 0.09, 10, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2);
-          ctx.strokeStyle = pct > 0.7 ? '#E63946' : '#FFB703';
-          ctx.lineWidth = 4;
-          ctx.stroke();
-        }
-
-        // Al acabarse su tiempo: dispara proyectil hacia ti (o desaparece si es trampa)
-        if (o.timer <= 0) {
-          objetivos.splice(i, 1);
-          if (o.tipo !== 'trampa') {
-            proyectiles.push({
-              x: o.x,
-              y: o.y,
-              r: 14,
-              progreso: 0,
-              vel: modo === 'normal' ? 0.011 : 0.015
-            });
-            beep(210, 'square', 0.1, 0.15, 120);
-          }
-        }
+      // Activar encuentro con el Jefe al llegar al final de la calle
+      if (!jefe.activo && jugador.x >= LARGO_MUNDO - 420) {
+        jefe.activo = true;
+        jefe.x = LARGO_MUNDO - 140;
+        jefe.blindado = libros < 6;
+        jefe.maxHp = jefe.blindado ? 280 : 160;
+        jefe.hp = jefe.maxHp;
+        guardias = [];
+        drones = [];
+        actualizarHUD();
+        mostrarCodec(
+          jefe.blindado
+            ? '¡CUIDADO! Llegaste con pocos libros (' + libros + '/6). El Inquisidor tiene su escudo burocrático activado y recibirá menos daño.'
+            : '¡EXCELENTE! Reuniste los ' + libros + ' libros clásicos. El escudo del Inquisidor está debilitado: ¡dispara cuando baje su sello!',
+          null
+        );
       }
 
-      // 4. Lógica y dibujo del Jefe (El Inquisidor volando por la escena)
-      if (jefe.activo) {
-        jefe.x += (jefe.destX - jefe.x) * 0.04;
-        jefe.y += (jefe.destY - jefe.y) * 0.04;
-        if (jefe.flash > 0) jefe.flash--;
-
-        jefe.timerMov--;
-        if (jefe.timerMov <= 0) {
-          jefe.destX = 0.28 + Math.random() * 0.56;
-          jefe.destY = 0.22 + Math.random() * 0.45;
-          jefe.timerMov = jefe.blindado ? 55 : 80;
-        }
-
-        jefe.timerTiro--;
-        if (jefe.timerTiro <= 0) {
-          jefe.timerTiro = jefe.blindado ? 65 : 90;
-          proyectiles.push({
-            x: jefe.x * canvas.width,
-            y: jefe.y * canvas.height,
-            r: 18,
-            progreso: 0,
-            vel: jefe.blindado ? 0.014 : 0.011
-          });
-          beep(180, 'sawtooth', 0.14, 0.2, 95);
-        }
-
-        if (sprVillanos) {
-          const sw = sprVillanos.width / 4;
-          const sh = sprVillanos.height;
-          const h = canvas.height * 0.28;
-          const w = h * (sw / sh);
-          ctx.save();
-          if (jefe.flash > 0) ctx.globalAlpha = 0.5;
-          ctx.drawImage(sprVillanos, sw * 3, 0, sw, sh, jefe.x * canvas.width - w / 2, jefe.y * canvas.height - h / 2, w, h);
-          ctx.restore();
-        }
-      }
-
-      // 5. Proyectiles enemigos acercándose (el jugador puede tocarlos para destruirlos)
-      for (let i = proyectiles.length - 1; i >= 0; i--) {
-        const p = proyectiles[i];
-        p.progreso += p.vel;
-        const escala = 0.6 + p.progreso * 1.8;
-        const radioActual = p.r * escala;
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radioActual, 0, Math.PI * 2);
-        ctx.fillStyle = '#E63946';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#F8F9FA';
-        ctx.stroke();
-        ctx.fillStyle = '#F8F9FA';
-        ctx.font = `bold ${Math.floor(11 * escala)}px Nunito`;
-        ctx.textAlign = 'center';
-        ctx.fillText('SELLO', p.x, p.y + 4);
-        ctx.restore();
-
-        if (p.progreso >= 1) {
-          proyectiles.splice(i, 1);
-          recibirGolpe();
-        }
-      }
-
-      // 6. Ítems recolectables (Libros y Cafés)
+      // 2. Ítems recolectables en la calle
       for (let i = pickups.length - 1; i >= 0; i--) {
         const pk = pickups[i];
-        pk.y += pk.vy;
+        const sx = pk.x - camX;
+        const sy = pisoY() - 36 + Math.sin(Date.now() * 0.006 + i) * 6;
+
         ctx.save();
         ctx.beginPath();
-        ctx.arc(pk.x, pk.y, 22, 0, Math.PI * 2);
+        ctx.arc(sx, sy, 22, 0, Math.PI * 2);
         ctx.fillStyle = pk.tipo === 'libro' ? '#457B9D' : '#FFB703';
         ctx.fill();
         ctx.lineWidth = 3;
@@ -965,67 +981,289 @@
         ctx.fillStyle = pk.tipo === 'libro' ? '#F8F9FA' : '#14213D';
         ctx.font = "bold 13px 'Bangers'";
         ctx.textAlign = 'center';
-        ctx.fillText(pk.tipo === 'libro' ? 'LIBRO' : 'CAFÉ', pk.x, pk.y + 4);
+        ctx.fillText(pk.tipo === 'libro' ? 'LIBRO' : 'CAFÉ', sx, sy + 4);
         ctx.restore();
 
-        if (pk.y > canvas.height + 30) pickups.splice(i, 1);
+        if (Math.abs(jugador.x - pk.x) < 48) {
+          pickups.splice(i, 1);
+          if (pk.tipo === 'libro') {
+            libros++;
+            puntos += 200;
+            if (libros >= 3 && nivelArma < 2) {
+              nivelArma = 2;
+              texto('¡ARMA NV.2 (+DISPARO AÉREO)!', pk.x, pisoY() - 95, '#FFB703');
+            } else if (libros >= 6 && nivelArma < 3) {
+              nivelArma = 3;
+              texto('¡ARMA NV.3 (POTENCIA MÁXIMA)!', pk.x, pisoY() - 95, '#FFB703');
+            } else {
+              texto('+1 LIBRO CLÁSICO', pk.x, pisoY() - 80, '#457B9D');
+            }
+          } else {
+            vidas++;
+            puntos += 300;
+            texto('+1 VIDA (CAFÉ)', pk.x, pisoY() - 80, '#E63946');
+          }
+          beep(660, 'sine', 0.12, 0.2, 920);
+          actualizarHUD();
+        }
       }
 
-      // 7. Protagonista fijo en la esquina inferior izquierda
-      if (timerHeroe > 0) timerHeroe--;
-      else poseHeroe = 0;
+      // 3. Guardias (Libros Encadenados) con Cono de Visión
+      const estaOculto = jugador.enCaja && !seMueve;
+      for (let i = guardias.length - 1; i >= 0; i--) {
+        const g = guardias[i];
+        if (g.flash > 0) g.flash--;
 
-      if (sprHeroe) {
+        // Patrulla o persecución si hay alerta
+        if (modoAlerta > 0) {
+          g.dir = jugador.x < g.x ? -1 : 1;
+          if (Math.abs(jugador.x - g.x) > 190) g.x += g.dir * 2.3;
+          g.tiroTimer--;
+          if (g.tiroTimer <= 0 && Math.abs(jugador.x - g.x) < canvas.width * 0.7) {
+            g.tiroTimer = modo === 'normal' ? 85 : 65;
+            balasEnemigas.push({ x: g.x + g.dir * 30, y: pisoY() - 52, vx: g.dir * 6.5, vy: 0 });
+            beep(210, 'square', 0.08, 0.14, 120);
+          }
+        } else {
+          g.x += g.dir * 1.4;
+          if (g.x <= g.minX) g.dir = 1;
+          if (g.x >= g.maxX) g.dir = -1;
+        }
+
+        const gx = g.x - camX;
+        const gy = pisoY();
+
+        // Dibujar Cono de Visión frente al guardia
+        const largoCono = 210;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(gx, gy - 55);
+        ctx.lineTo(gx + g.dir * largoCono, gy - 115);
+        ctx.lineTo(gx + g.dir * largoCono, gy);
+        ctx.closePath();
+        ctx.fillStyle = modoAlerta > 0 ? 'rgba(230, 57, 70, 0.28)' : 'rgba(255, 183, 3, 0.26)';
+        ctx.fill();
+        ctx.restore();
+
+        // Detección por cono de visión
+        const distX = (jugador.x - g.x) * g.dir;
+        if (!estaOculto && distX > 0 && distX < largoCono) {
+          activarAlerta(g.x);
+        }
+
+        // Dibujar Guardia
+        if (sprVillanos) {
+          const sw = sprVillanos.width / 4;
+          const sh = sprVillanos.height;
+          const h = canvas.height * 0.21;
+          const w = h * (sw / sh);
+          ctx.save();
+          if (g.flash > 0) ctx.globalAlpha = 0.5;
+          ctx.translate(gx, gy - h / 2);
+          if (g.dir === 1) ctx.scale(-1, 1);
+          ctx.drawImage(sprVillanos, 0, 0, sw, sh, -w / 2, -h / 2, w, h);
+          ctx.restore();
+        }
+      }
+
+      // 4. Drones Lupas Voladoras (Vigilancia aérea)
+      for (let i = drones.length - 1; i >= 0; i--) {
+        const d = drones[i];
+        d.fase += 0.03;
+        d.x = d.baseX + Math.sin(d.fase) * 110;
+        if (d.flash > 0) d.flash--;
+
+        const dx = d.x - camX;
+        const dy = canvas.height * 0.34;
+
+        // Haz de luz vertical hacia el suelo
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(dx, dy + 20);
+        ctx.lineTo(dx - 65, pisoY());
+        ctx.lineTo(dx + 65, pisoY());
+        ctx.closePath();
+        ctx.fillStyle = modoAlerta > 0 ? 'rgba(230, 57, 70, 0.24)' : 'rgba(69, 123, 157, 0.24)';
+        ctx.fill();
+        ctx.restore();
+
+        if (!estaOculto && Math.abs(jugador.x - d.x) < 55) {
+          activarAlerta(d.x);
+        }
+
+        if (sprVillanos) {
+          const sw = sprVillanos.width / 4;
+          const sh = sprVillanos.height;
+          const h = canvas.height * 0.16;
+          const w = h * (sw / sh);
+          ctx.save();
+          if (d.flash > 0) ctx.globalAlpha = 0.5;
+          ctx.drawImage(sprVillanos, sw, 0, sw, sh, dx - w / 2, dy - h / 2, w, h);
+          ctx.restore();
+        }
+      }
+
+      // 5. Jefe Final (El Inquisidor al final de la calle)
+      if (jefe.activo) {
+        if (jefe.flash > 0) jefe.flash--;
+        jefe.x += jefe.dir * (jefe.blindado ? 2.6 : 1.8);
+        if (jefe.x < LARGO_MUNDO - 340) jefe.dir = 1;
+        if (jefe.x > LARGO_MUNDO - 90) jefe.dir = -1;
+
+        jefe.timerTiro--;
+        if (jefe.timerTiro <= 0) {
+          jefe.timerTiro = jefe.blindado ? 52 : 72;
+          const dirTiro = jugador.x < jefe.x ? -1 : 1;
+          balasEnemigas.push({ x: jefe.x + dirTiro * 35, y: pisoY() - 60, vx: dirTiro * 7.5, vy: 0 });
+          beep(170, 'sawtooth', 0.14, 0.2, 90);
+        }
+
+        if (sprVillanos) {
+          const sw = sprVillanos.width / 4;
+          const sh = sprVillanos.height;
+          const h = canvas.height * 0.30;
+          const w = h * (sw / sh);
+          ctx.save();
+          if (jefe.flash > 0) ctx.globalAlpha = 0.5;
+          ctx.drawImage(sprVillanos, sw * 3, 0, sw, sh, (jefe.x - camX) - w / 2, pisoY() - h, w, h);
+          ctx.restore();
+        }
+      }
+
+      // 6. Dibujar al Protagonista (o su Caja de Libros si está camuflado)
+      const px = jugador.x - camX;
+      const py = pisoY();
+      if (jugador.enCaja && sprVillanos) {
+        const sw = sprVillanos.width / 4;
+        const sh = sprVillanos.height;
+        const h = canvas.height * 0.20;
+        const w = h * (sw / sh);
+        ctx.drawImage(sprVillanos, sw * 2, 0, sw, sh, px - w / 2, py - h, w, h);
+      } else if (sprHeroe && (jugador.invuln % 6 < 3)) {
         const sw = sprHeroe.width / 3;
         const sh = sprHeroe.height;
-        const hH = canvas.height * 0.28;
-        const wH = hH * (sw / sh);
-        if (fiebre > 0) {
-          ctx.beginPath();
-          ctx.arc(16 + wH * 0.5, canvas.height - hH * 0.5, hH * 0.55, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255, 183, 3, 0.45)';
-          ctx.fill();
-        }
-        ctx.drawImage(sprHeroe, sw * poseHeroe, 0, sw, sh, 12, canvas.height - hH - 6, wH, hH);
+        const h = canvas.height * 0.25;
+        const w = h * (sw / sh);
+        ctx.save();
+        ctx.translate(px, py - h / 2);
+        if (jugador.dir === -1) ctx.scale(-1, 1);
+        ctx.drawImage(sprHeroe, sw * jugador.pose, 0, sw, sh, -w / 2, -h / 2, w, h);
+        ctx.restore();
       }
 
-      // 8. Efectos visuales de disparo y textos flotantes
+      // 7. Balas del Protagonista
+      for (let i = balas.length - 1; i >= 0; i--) {
+        const b = balas[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        const bx = b.x - camX;
+
+        ctx.save();
+        ctx.fillStyle = b.especial ? '#E63946' : '#FFB703';
+        ctx.strokeStyle = '#14213D';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(bx, b.y, b.especial ? 24 : 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Impacto contra Guardias
+        for (let gi = guardias.length - 1; gi >= 0; gi--) {
+          const g = guardias[gi];
+          if (Math.abs(b.x - g.x) < 42 && Math.abs(b.y - (pisoY() - 55)) < 55) {
+            g.hp -= b.dano;
+            g.flash = 6;
+            if (!b.especial) balas.splice(i, 1);
+            if (g.hp <= 0) {
+              guardias.splice(gi, 1);
+              const sigilosa = modoAlerta <= 0;
+              puntos += sigilosa ? 400 : 200;
+              sigiloCombo++;
+              beep(380, 'square', 0.1, 0.2, 150);
+              texto(sigilosa ? '¡BAJA SIGILOSA +400!' : '¡NEUTRALIZADO!', g.x, pisoY() - 95, sigilosa ? '#2A9D8F' : '#FFB703');
+              actualizarHUD();
+            } else {
+              activarAlerta(g.x);
+            }
+            break;
+          }
+        }
+
+        // Impacto contra Drones Lupas
+        for (let di = drones.length - 1; di >= 0; di--) {
+          const d = drones[di];
+          if (Math.abs(b.x - d.x) < 42 && Math.abs(b.y - canvas.height * 0.34) < 45) {
+            drones.splice(di, 1);
+            if (!b.especial) balas.splice(i, 1);
+            puntos += 300;
+            sigiloCombo++;
+            beep(440, 'square', 0.1, 0.2, 180);
+            texto('¡VIGILANCIA FUERA!', d.x, canvas.height * 0.28, '#457B9D');
+            actualizarHUD();
+            break;
+          }
+        }
+
+        // Impacto contra Jefe
+        if (jefe.activo && Math.abs(b.x - jefe.x) < 55 && Math.abs(b.y - (pisoY() - 75)) < 85) {
+          const danoReal = jefe.blindado ? Math.ceil(b.dano * 0.45) : b.dano;
+          jefe.hp -= danoReal;
+          jefe.flash = 6;
+          puntos += 120;
+          if (!b.especial) balas.splice(i, 1);
+          beep(280, 'sawtooth', 0.08, 0.2, 120);
+          actualizarHUD();
+          if (jefe.hp <= 0) {
+            terminar(true);
+            return;
+          }
+        }
+
+        if (bx < -50 || bx > canvas.width + 50) balas.splice(i, 1);
+      }
+
+      // 8. Proyectiles enemigos
+      for (let i = balasEnemigas.length - 1; i >= 0; i--) {
+        const be = balasEnemigas[i];
+        be.x += be.vx;
+        const bx = be.x - camX;
+
+        ctx.save();
+        ctx.fillStyle = '#E63946';
+        ctx.strokeStyle = '#F8F9FA';
+        ctx.lineWidth = 2;
+        ctx.fillRect(bx - 16, be.y - 10, 32, 20);
+        ctx.strokeRect(bx - 16, be.y - 10, 32, 20);
+        ctx.restore();
+
+        if (!estaOculto && Math.abs(be.x - jugador.x) < 34) {
+          balasEnemigas.splice(i, 1);
+          danarJugador();
+        } else if (bx < -60 || bx > canvas.width + 60) {
+          balasEnemigas.splice(i, 1);
+        }
+      }
+
+      // 9. Textos flotantes
+      ctx.font = "bold 22px 'Bangers'";
+      ctx.textAlign = 'center';
       for (let i = efectos.length - 1; i >= 0; i--) {
         const ef = efectos[i];
         ctx.save();
         ctx.globalAlpha = ef.vida;
-        if (ef.tipo === 'rayo') {
-          ctx.strokeStyle = '#FFB703';
-          ctx.lineWidth = 6 * ef.vida;
-          ctx.beginPath();
-          ctx.moveTo(ef.x1, ef.y1);
-          ctx.lineTo(ef.x2, ef.y2);
-          ctx.stroke();
-        } else {
-          ctx.font = "bold 24px 'Bangers'";
-          ctx.textAlign = 'center';
-          ctx.strokeStyle = '#14213D';
-          ctx.lineWidth = 4;
-          ctx.strokeText(ef.txt, ef.x, ef.y);
-          ctx.fillStyle = ef.color;
-          ctx.fillText(ef.txt, ef.x, ef.y);
-          ef.y -= 1.2;
-        }
+        ctx.strokeStyle = '#14213D';
+        ctx.lineWidth = 4;
+        ctx.strokeText(ef.txt, ef.x - camX, ef.y);
+        ctx.fillStyle = ef.color;
+        ctx.fillText(ef.txt, ef.x - camX, ef.y);
         ctx.restore();
-        ef.vida -= 0.04;
+        ef.y -= 1.2;
+        ef.vida -= 0.03;
         if (ef.vida <= 0) efectos.splice(i, 1);
       }
 
-      // Mira de impacto en el último toque
-      if (mira.timer > 0) {
-        mira.timer--;
-        ctx.beginPath();
-        ctx.arc(mira.x, mira.y, 24, 0, Math.PI * 2);
-        ctx.strokeStyle = '#FFB703';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-      }
-
+      actualizarHUD();
       ctx.restore();
       requestAnimationFrame(loop);
     }
@@ -1036,11 +1274,19 @@
       modo = m;
       vidas = m === 'subita' ? 1 : (m === 'dificil' ? 2 : 3);
       danoRecibido = false;
-      puntos = 0; combo = 0; derrotados = 0; libros = 0; nivelArma = 1; fiebre = 0;
-      objetivos = []; proyectiles = []; pickups = []; efectos = [];
+      huboAlerta = false;
+      puntos = 0; sigiloCombo = 0; libros = 0; nivelArma = 1; modoAlerta = 0;
+      balas = []; balasEnemigas = []; efectos = [];
       jefe.activo = false;
-      poseHeroe = 0;
 
+      jugador.x = 140;
+      jugador.dir = 1;
+      jugador.enCaja = false;
+      jugador.invuln = 0;
+      camX = 0;
+      document.getElementById('btn-caja').classList.remove('activo');
+
+      poblarNivel();
       document.querySelectorAll('.modal-overlay').forEach(x => x.classList.remove('abierto'));
       document.getElementById('pantalla-menu').classList.remove('activa');
       document.getElementById('pantalla-juego').classList.add('activa');
@@ -1048,11 +1294,16 @@
       activo = true;
       iniciarMusica();
       loop();
+
+      mostrarCodec(
+        'Agente, estás en el callejón de las librerías clausuradas. Avanza hacia el este, esquiva los conos de luz usando tu CAJA de libros y rescata los 6 tomos antes de enfrentar al Inquisidor.',
+        null
+      );
     }
 
     document.getElementById('btn-campana').addEventListener('click', () => document.getElementById('modal-campana').classList.add('abierto'));
     document.getElementById('btn-libre').addEventListener('click', () => {
-      if (!datos.ruta1) return alert('Supera la Ruta 1 en Campaña para desbloquear la Selección Libre.');
+      if (!datos.mision1) return alert('Completa primero la Misión 1 en Campaña para desbloquear la Selección Libre.');
       document.getElementById('modal-campana').classList.add('abierto');
     });
     document.getElementById('btn-subita').addEventListener('click', () => empezar('subita'));
