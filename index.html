@@ -64,13 +64,13 @@
 
     /* PORTADA PRINCIPAL */
     #pantalla-menu {
-      background: linear-gradient(rgba(230,220,195,0.45), rgba(43,42,39,0.75)), url('portada.jpg') center/cover;
+      background: linear-gradient(rgba(230,220,195,0.42), rgba(43,42,39,0.75)), url('portada.jpg') center/cover;
       flex-direction: column;
       justify-content: space-between;
       padding: 14px 20px;
     }
     .cabecera-diario {
-      background: rgba(230, 220, 195, 0.94);
+      background: rgba(230, 220, 195, 0.95);
       border: 4px solid var(--tinta);
       box-shadow: 6px 6px 0 var(--tinta);
       padding: 8px 24px;
@@ -97,7 +97,7 @@
       flex-wrap: wrap;
       gap: 10px;
       justify-content: center;
-      max-width: 760px;
+      max-width: 780px;
       margin-bottom: 6px;
     }
     .btn {
@@ -119,7 +119,7 @@
     .btn.peligro { background: var(--tierra); color: var(--papel); }
     .btn.bloqueado { background: #B8B09C; color: #5C584F; }
 
-    /* MODALES Y PORTADA DE EDICIÓN */
+    /* MODALES */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -144,7 +144,7 @@
     }
     .hoja-periodico h2 {
       font-family: 'Bangers', cursive;
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       letter-spacing: 2px;
       border-bottom: 3px solid var(--tinta);
       margin-bottom: 10px;
@@ -156,6 +156,7 @@
       margin: 10px 0;
       text-align: left;
       font-size: 0.88rem;
+      line-height: 1.4;
     }
     .lista-logros {
       display: grid;
@@ -197,11 +198,11 @@
       pointer-events: none;
     }
     .hud-card {
-      background: rgba(230, 220, 195, 0.92);
+      background: rgba(230, 220, 195, 0.94);
       border: 3px solid var(--tinta);
       box-shadow: 3px 3px 0 var(--tinta);
-      padding: 4px 9px;
-      font-size: 0.78rem;
+      padding: 4px 10px;
+      font-size: 0.8rem;
     }
     .hud-val {
       font-family: 'Bangers', cursive;
@@ -210,22 +211,22 @@
     }
     .corazones {
       color: var(--tierra);
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       letter-spacing: 2px;
     }
     .barra-mini {
-      width: 90px;
-      height: 10px;
+      width: 110px;
+      height: 11px;
       border: 2px solid var(--tinta);
       background: #bbb;
       display: inline-block;
       vertical-align: middle;
     }
-    #fill-calor {
+    #fill-progreso {
       width: 0%;
       height: 100%;
-      background: var(--tierra);
-      transition: width 0.08s;
+      background: var(--aire);
+      transition: width 0.15s;
     }
     #fill-jefe {
       width: 100%;
@@ -236,7 +237,7 @@
     #panel-jefe {
       display: none;
       position: absolute;
-      top: 54px;
+      top: 56px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--papel);
@@ -247,7 +248,7 @@
       text-align: center;
       pointer-events: none;
     }
-    #panel-jefe .barra-mini { width: 200px; height: 13px; }
+    #panel-jefe .barra-mini { width: 210px; height: 14px; }
 
     #lienzo {
       width: 100%;
@@ -255,57 +256,73 @@
       display: block;
     }
 
-    /* CONTROLES TÁCTILES */
-    .capa-controles {
+    /* BOTONES TÁCTILES CLAROS Y GRANDES */
+    .controles-arcade {
       position: absolute;
       inset: 0;
-      display: flex;
-      z-index: 10;
-    }
-    .panel-izq {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 10px 14px;
-    }
-    .panel-der {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: flex-end;
-      padding: 10px 14px;
-      gap: 8px;
-    }
-    .guia-tactil {
-      font-family: 'Bangers', cursive;
-      font-size: 1.15rem;
-      color: var(--tinta);
-      background: rgba(230,220,195,0.75);
-      border: 2px solid var(--tinta);
-      padding: 3px 10px;
       pointer-events: none;
+      z-index: 20;
     }
-    #btn-especial {
+    .grupo-izq {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       pointer-events: auto;
-      background: #B8B09C;
-      color: #5C584F;
+    }
+    .grupo-der {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: auto;
+    }
+    .btn-pad {
+      background: rgba(230, 220, 195, 0.92);
+      color: var(--tinta);
       border: 3px solid var(--tinta);
       box-shadow: 4px 4px 0 var(--tinta);
       font-family: 'Bangers', cursive;
-      font-size: 1.35rem;
-      padding: 8px 14px;
-      cursor: pointer;
+      font-size: 1.45rem;
+      letter-spacing: 1px;
+      padding: 12px 22px;
+      min-width: 125px;
+      text-align: center;
+    }
+    .btn-pad:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--tinta);
+      background: var(--acento);
+    }
+    #btn-atacar {
+      background: var(--tierra);
+      color: var(--papel);
+      font-size: 1.7rem;
+      padding: 16px 26px;
+      min-width: 145px;
+    }
+    #btn-atacar:active {
+      background: #7A1C1D;
+    }
+    #btn-especial {
+      background: #B8B09C;
+      color: #5C584F;
+      font-size: 1.25rem;
+      padding: 9px 16px;
     }
     #btn-especial.listo {
       background: var(--acento);
       color: var(--tinta);
-      animation: pulso 0.6s infinite alternate;
+      animation: pulso 0.55s infinite alternate;
     }
     @keyframes pulso {
       from { transform: scale(1); }
-      to { transform: scale(1.06); }
+      to { transform: scale(1.07); }
     }
   </style>
 </head>
@@ -316,7 +333,7 @@
   <section id="pantalla-menu" class="pantalla activa">
     <div class="cabecera-diario">
       <div class="cintillo">
-        <span>EDICIÓN LIMA • SÁTIRA ARCADE</span>
+        <span>EDICIÓN LIMA • ACCIÓN DE 3 CARRILES</span>
         <span id="txt-record">RÉCORD: 000000</span>
       </div>
       <h1>EL FLOJO CONTRA EL MUNDO</h1>
@@ -336,45 +353,47 @@
     <div class="hud">
       <div class="hud-card">
         <div>VIDAS: <span id="hud-vidas" class="corazones">♥♥♥</span></div>
-        <div>ARMA: <span id="hud-arma" class="hud-val">NV.1</span> | LIBROS: <span id="hud-libros" class="hud-val">0/12</span></div>
+        <div>ARMA: <span id="hud-arma" class="hud-val">NV.1</span> | LIBROS: <span id="hud-libros" class="hud-val">0/10</span></div>
       </div>
       <div class="hud-card" style="text-align:center;">
-        <div id="hud-modo" style="font-size:0.7rem;">CAMPAÑA NORMAL</div>
-        <div>COMBO <span id="hud-combo" class="hud-val">x0</span></div>
+        <div id="hud-modo" style="font-size:0.72rem;">CAMPAÑA NORMAL</div>
+        <div>AVANCE: <div class="barra-mini"><div id="fill-progreso"></div></div></div>
       </div>
       <div class="hud-card" style="text-align:right;">
         <div>PUNTOS: <span id="hud-puntos" class="hud-val">000000</span></div>
-        <div>MEGÁFONO: <div class="barra-mini"><div id="fill-calor"></div></div></div>
+        <div>COMBO: <span id="hud-combo" class="hud-val">x0</span></div>
       </div>
     </div>
 
     <div id="panel-jefe">
-      <div style="font-family:'Bangers';font-size:1.1rem;" id="nombre-jefe">EL INQUISIDOR DE BIBLIOTECA</div>
+      <div style="font-family:'Bangers';font-size:1.15rem;" id="nombre-jefe">EL INQUISIDOR DE BIBLIOTECA</div>
       <div class="barra-mini"><div id="fill-jefe"></div></div>
     </div>
 
     <canvas id="lienzo"></canvas>
 
-    <div class="capa-controles">
-      <div id="zona-izq" class="panel-izq">
-        <div class="guia-tactil">IZQ: TOCA = SALTO (x2) | DESLIZA ABAJO = AGACHARSE</div>
+    <!-- CONTROLES TÁCTILES DE 3 CARRILES -->
+    <div class="controles-arcade">
+      <div class="grupo-izq">
+        <button id="btn-arriba" class="btn-pad">▲ SUBIR</button>
+        <button id="btn-abajo" class="btn-pad">▼ BAJAR</button>
       </div>
-      <div id="zona-der" class="panel-der">
-        <button id="btn-especial">⚡ ESPECIAL (0/10)</button>
-        <div class="guia-tactil">DER: TOCA = DISPARAR ONDA</div>
+      <div class="grupo-der">
+        <button id="btn-especial">⚡ ESPECIAL (0/8)</button>
+        <button id="btn-atacar" class="btn-pad">💥 ATACAR</button>
       </div>
     </div>
   </section>
 
-  <!-- MODAL PORTADA DE CAMPAÑA (DIFICULTAD Y CAPÍTULO) -->
+  <!-- MODAL CAMPAÑA -->
   <div id="modal-campana" class="modal-overlay">
     <div class="hoja-periodico">
-      <h2>EDICIÓN DE HOY: CAPÍTULO 1</h2>
+      <h2>EDICIÓN DE HOY: RUTA 1</h2>
       <div class="recorte-capitulo">
-        <strong>TITULAR: "¡SE BUSCA LECTOR PELIGROSO!"</strong><br>
-        El Inquisidor ha clausurado las librerías del centro. Esquiva las pilas confiscadas, dispara ondas con tu megáfono y <strong>acumula al menos 12 Libros Clásicos y Cafés</strong> antes de enfrentarlo, o su blindaje será casi impenetrable.
+        <strong>LA CACERÍA LITERARIA</strong><br>
+        Muévete entre los <strong>3 carriles</strong> para esquivar las pilas con cinta de peligro y recoger <strong>Libros Clásicos</strong> (suben tu arma y rompen el escudo del jefe) y <strong>Cafés</strong> (dan vidas extra).<br>
+        • Si llegas al Inquisidor con <strong>10 o más libros</strong>, podrás derrotarlo en igualdad de condiciones.
       </div>
-      <p style="margin-bottom:8px;font-size:0.85rem;">SELECCIONA LA DIFICULTAD DE LA CAMPAÑA:</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
         <button id="btn-iniciar-normal" class="btn primario">NORMAL (3 VIDAS)</button>
         <button id="btn-iniciar-dificil" class="btn peligro">DIFÍCIL (2 VIDAS)</button>
@@ -383,7 +402,7 @@
     </div>
   </div>
 
-  <!-- MODAL LOGROS (EL ARCHIVO) -->
+  <!-- MODAL LOGROS -->
   <div id="modal-logros" class="modal-overlay">
     <div class="hoja-periodico">
       <h2>EL ARCHIVO DE MEDALLAS</h2>
@@ -395,18 +414,18 @@
   <!-- MODAL CÓMO JUGAR -->
   <div id="modal-ayuda" class="modal-overlay">
     <div class="hoja-periodico">
-      <h2>MANUAL DEL INDEPENDIENTE</h2>
-      <div class="recorte-capitulo" style="line-height:1.45;">
-        • <strong>Moverse (Lado Izquierdo):</strong> Toca para saltar; vuelve a tocar en el aire para <strong>Doble Salto</strong>. Desliza el dedo hacia abajo (o tecla Flecha Abajo) para <strong>Agacharte</strong> bajo las lupas bajas.<br>
-        • <strong>Atacar (Lado Derecho):</strong> Toca para disparar (o tecla Z/Espacio). Si disparas sin parar, el megáfono se <strong>recalienta</strong>.<br>
-        • <strong>Ataque Especial:</strong> Junta 10 de combo sin daño para lanzar un <strong>Tomo Gigante</strong> que limpia la pantalla.<br>
-        • <strong>Acumulación para el Jefe:</strong> Recoge <strong>Libros</strong> (suben tu arma hasta Nv.3 y rompen el escudo del jefe) y <strong>Cafés</strong> (añaden vidas extra). ¡10 seguidos activan el <strong>Modo Fiebre</strong> invencible!
+      <h2>REGLAS CLARAS DE JUEGO</h2>
+      <div class="recorte-capitulo">
+        • <strong>Moverse (Izquierda):</strong> Usa <strong>▲ SUBIR</strong> y <strong>▼ BAJAR</strong> para cambiar entre los 3 carriles de la calle.<br>
+        • <strong>Atacar (Derecha):</strong> Pulsa <strong>💥 ATACAR</strong> para destruir <em>Libros Encadenados</em> y <em>Lupas</em> en tu carril. (Las <em>Pilas con cinta amarilla</em> no se rompen: cámbiales de carril).<br>
+        • <strong>Señal ⚠:</strong> Cuando veas un aviso <strong>⚠</strong> en un carril, una lupa rápida o el sello del Jefe va a pasar por ahí: ¡muévete!<br>
+        • <strong>Acumular:</strong> Recoge <strong>Libros</strong> (mejoran tu disparo hasta Nv.3) y <strong>Cafés</strong> (+1 vida). Al juntar 8 de combo, activa el <strong>Tomo Especial</strong>.
       </div>
-      <button class="btn cerrar-modal">ENTENDIDO</button>
+      <button class="btn cerrar-modal">¡LISTO PARA JUGAR!</button>
     </div>
   </div>
 
-  <!-- MODAL RESULTADO FINAL -->
+  <!-- MODAL FIN -->
   <div id="modal-fin" class="modal-overlay">
     <div class="hoja-periodico">
       <h2 id="fin-titulo">EDICIÓN CERRADA</h2>
@@ -419,14 +438,13 @@
   </div>
 
   <script>
-    // PERSISTENCIA EN EL NAVEGADOR (PROGRESO, RÉCORD Y LOGROS)
-    const SAVE_KEY = 'flojo_contra_mundo_v1';
+    const SAVE_KEY = 'flojo_contra_mundo_v2';
     const LOGROS_DEF = [
       { id: 'lector', nombre: 'Lector Peligroso', desc: 'Derrota al Inquisidor en la Ruta 1.' },
-      { id: 'coleccionista', nombre: 'Coleccionista Clásico', desc: 'Reúne 15 o más libros antes del jefe.' },
-      { id: 'fiebre', nombre: 'Fiebre Literaria', desc: 'Activa el Modo Fiebre invencible.' },
-      { id: 'intocable', nombre: 'Intocable', desc: 'Vence a un jefe sin recibir daño en todo el nivel.' },
-      { id: 'subita', nombre: 'Sobreviviente', desc: 'Completa una ruta en Muerte Súbita.' }
+      { id: 'coleccionista', nombre: 'Coleccionista Clásico', desc: 'Reúne 12 o más libros antes del jefe.' },
+      { id: 'fiebre', nombre: 'Fiebre Literaria', desc: 'Alcanza 10 de combo y activa invencibilidad.' },
+      { id: 'intocable', nombre: 'Intocable', desc: 'Completa la ruta sin recibir ni un golpe.' },
+      { id: 'subita', nombre: 'Sobreviviente', desc: 'Gana la ruta en modo Muerte Súbita.' }
     ];
 
     let estadoGuardado = JSON.parse(localStorage.getItem(SAVE_KEY)) || {
@@ -466,7 +484,7 @@
     }
     actualizarPortada();
 
-    // CARGA Y RECORTE TRANSPARENTE DE SPRITES
+    // RECORTE TRANSPARENTE AUTOMÁTICO
     function cargarSpriteLimpio(src, cb) {
       const img = new Image();
       img.src = src;
@@ -496,7 +514,7 @@
     cargarSpriteLimpio('prota.jpg', r => spriteProta = r);
     cargarSpriteLimpio('enemigos1.jpg', r => spriteEnemigos = r);
 
-    // MOTOR DE AUDIO RETRO
+    // SONIDOS RETRO SUAVES
     let audioCtx, timerMusica;
     function sfx(freq, tipo, dur, vol, slide = 0) {
       if (!audioCtx) return;
@@ -515,20 +533,19 @@
 
     function iniciarMusicaRetro() {
       clearInterval(timerMusica);
-      const notas = [196, 233, 261, 293, 261, 233, 174, 196];
+      const notas = [196, 220, 246.9, 261.6, 246.9, 220, 174.6, 196];
       let step = 0;
       timerMusica = setInterval(() => {
         if (!juegoActivo) return;
         const n = notas[step % notas.length];
-        sfx(n / 2, 'sawtooth', 0.18, 0.08);
-        if (step % 2 === 0) sfx(85, 'sine', 0.1, 0.2, 35);
-        if (step % 4 === 2) sfx(280, 'square', 0.05, 0.06);
-        if (step % 2 === 1) sfx(n * 2, 'triangle', 0.12, 0.06);
+        sfx(n / 2, 'triangle', 0.22, 0.07);
+        if (step % 2 === 0) sfx(90, 'sine', 0.1, 0.16, 40);
+        if (step % 2 === 1) sfx(n * 2, 'sine', 0.14, 0.05);
         step++;
-      }, 210);
+      }, 260);
     }
 
-    // VARIABLES DEL MOTOR ARCADE
+    // MOTOR DE 3 CARRILES TÁCTICOS
     const canvas = document.getElementById('lienzo');
     const ctx = canvas.getContext('2d');
     function resize() {
@@ -538,8 +555,14 @@
     window.addEventListener('resize', resize);
     resize();
 
+    // Posición Y de los 3 carriles (0: Arriba, 1: Medio, 2: Abajo)
+    function getCarrilY(c) {
+      const factores = [0.46, 0.63, 0.80];
+      return canvas.height * factores[c];
+    }
+
     let juegoActivo = false;
-    let modoActual = 'normal'; // 'normal', 'dificil', 'subita'
+    let modoActual = 'normal';
     let vidas = 3;
     let recibioDano = false;
     let puntos = 0;
@@ -547,65 +570,60 @@
     let libros = 0;
     let nivelArma = 1;
     let fiebreTimer = 0;
-    let calorArma = 0;
-    let sobrecalentada = false;
-    let distancia = 0;
-    const META_JEFE = 3600; // Distancia constante antes del duelo contra el Jefe
+    let progreso = 0;
+    const META_PROGRESO = 100;
 
-    // Protagonista
     let prota = {
-      x: 0, y: 0, vy: 0,
-      saltos: 0,
-      agachadoTimer: 0,
+      carril: 1, // Empieza en el carril central
+      yVisual: 0,
+      pose: 0,
       poseTimer: 0,
-      pose: 0, // 0: correr, 1: aire, 2: tierra, 3: daño
-      invuln: 0
+      invuln: 0,
+      cooldownDisparo: 0
     };
 
     let balas = [];
     let enemigos = [];
     let items = [];
-    let balasJefe = [];
+    let alertas = []; // Avisos visuales previos a ataques rápidos
     let textos = [];
     let fondoX = 0;
     let sacudida = 0;
-    let spawnTimer = 0;
+    let oleadaTimer = 0;
 
-    // Jefe
     let jefe = {
       activo: false,
-      x: 0, y: 0, dirY: 1,
-      hp: 100, maxHp: 100,
+      carril: 1,
+      yVisual: 0,
+      hp: 100,
+      maxHp: 100,
       blindado: false,
-      ataqueTimer: 0,
+      estado: 'espera', // 'espera', 'apuntando', 'atacando'
+      timerEstado: 60,
       flashDano: 0
     };
-
-    function pisoY() { return canvas.height * 0.84; }
 
     function actualizarHUD() {
       document.getElementById('hud-vidas').textContent = '♥'.repeat(Math.max(0, vidas));
       document.getElementById('hud-arma').textContent = `NV.${nivelArma}`;
-      document.getElementById('hud-libros').textContent = `${libros}/12`;
+      document.getElementById('hud-libros').textContent = `${libros}/10`;
       document.getElementById('hud-combo').textContent = `x${combo}`;
       document.getElementById('hud-puntos').textContent = String(puntos).padStart(6, '0');
-      const fillCalor = document.getElementById('fill-calor');
-      fillCalor.style.width = `${Math.min(100, calorArma)}%`;
-      fillCalor.style.background = sobrecalentada ? '#2B2A27' : '#9E2A2B';
+      document.getElementById('fill-progreso').style.width = `${Math.min(100, progreso)}%`;
 
       const btnEsp = document.getElementById('btn-especial');
-      if (combo >= 10) {
+      if (combo >= 8) {
         btnEsp.classList.add('listo');
-        btnEsp.textContent = '⚡ ¡LANZAR TOMO!';
+        btnEsp.textContent = '⚡ ¡TOMO ESPECIAL!';
       } else {
         btnEsp.classList.remove('listo');
-        btnEsp.textContent = `⚡ ESPECIAL (${combo}/10)`;
+        btnEsp.textContent = `⚡ ESPECIAL (${combo}/8)`;
       }
 
       if (jefe.activo) {
         document.getElementById('panel-jefe').style.display = 'block';
         document.getElementById('nombre-jefe').textContent = jefe.blindado
-          ? 'EL INQUISIDOR (BLINDADO - ¡POCOS LIBROS!)'
+          ? 'EL INQUISIDOR (ESCUDO ACTIVO - ¡POCOS LIBROS!)'
           : 'EL INQUISIDOR DE BIBLIOTECA';
         document.getElementById('fill-jefe').style.width = `${Math.max(0, (jefe.hp / jefe.maxHp) * 100)}%`;
       } else {
@@ -617,75 +635,59 @@
       textos.push({ txt, x, y, color, a: 1 });
     }
 
-    // ACCIONES DEL JUGADOR
-    function saltar() {
+    // CONTROLES DE 3 CARRILES
+    function moverCarril(delta) {
       if (!juegoActivo) return;
-      prota.agachadoTimer = 0;
-      if (prota.saltos < 2) {
-        prota.vy = -canvas.height * 0.026;
-        prota.saltos++;
-        prota.pose = 1;
-        prota.poseTimer = 18;
-        sfx(prota.saltos === 1 ? 300 : 450, 'square', 0.1, 0.14, 520);
+      const nuevo = Math.max(0, Math.min(2, prota.carril + delta));
+      if (nuevo !== prota.carril) {
+        prota.carril = nuevo;
+        sfx(320, 'sine', 0.06, 0.12, 420);
       }
-    }
-
-    function agacharse() {
-      if (!juegoActivo) return;
-      if (prota.y < pisoY() - 5) prota.vy = canvas.height * 0.03; // Caída rápida
-      prota.agachadoTimer = 36;
-      prota.pose = 2;
-      sfx(180, 'triangle', 0.1, 0.14, 90);
     }
 
     function disparar() {
-      if (!juegoActivo) return;
-      if (sobrecalentada) {
-        sfx(110, 'sawtooth', 0.08, 0.12);
-        return;
-      }
-      calorArma += 19;
-      if (calorArma >= 100) {
-        calorArma = 100;
-        sobrecalentada = true;
-        textoFlotante('¡RECALENTADO!', prota.x, prota.y - 75, '#2B2A27');
-        setTimeout(() => { sobrecalentada = false; calorArma = 0; }, 1250);
-      }
+      if (!juegoActivo || prota.cooldownDisparo > 0) return;
+      prota.cooldownDisparo = 11; // Cadencia cómoda y responsiva
+      prota.pose = prota.carril === 0 ? 1 : 2;
+      prota.poseTimer = 14;
+      sfx(520, 'triangle', 0.08, 0.16, 240);
 
-      prota.pose = prota.y < pisoY() - 10 ? 1 : 2;
-      prota.poseTimer = 12;
-      sfx(540, 'triangle', 0.09, 0.18, 220);
+      const xSalida = canvas.width * 0.24;
+      const danoBase = nivelArma === 1 ? 10 : (nivelArma === 2 ? 15 : 22);
 
-      const bx = prota.x + 35;
-      const by = prota.agachadoTimer > 0 ? prota.y - 22 : prota.y - 45;
+      balas.push({
+        carril: prota.carril,
+        x: xSalida,
+        vx: canvas.width * 0.013,
+        dano: danoBase,
+        nivel: nivelArma,
+        especial: false
+      });
 
-      if (nivelArma === 1) {
-        balas.push({ x: bx, y: by, vx: 13, vy: 0, r: 10, dano: 8, especial: false });
-      } else if (nivelArma === 2) {
-        balas.push({ x: bx, y: by - 12, vx: 14, vy: -0.6, r: 11, dano: 8, especial: false });
-        balas.push({ x: bx, y: by + 12, vx: 14, vy: 0.6, r: 11, dano: 8, especial: false });
-      } else {
-        balas.push({ x: bx, y: by, vx: 16, vy: 0, r: 13, dano: 10, especial: false });
-        balas.push({ x: bx, y: by - 14, vx: 15, vy: -1.4, r: 11, dano: 8, especial: false });
-        balas.push({ x: bx, y: by + 14, vx: 15, vy: 1.4, r: 11, dano: 8, especial: false });
+      // En Nivel 3 dispara también ondas secundarias suaves
+      if (nivelArma === 3) {
+        if (prota.carril > 0) balas.push({ carril: prota.carril - 1, x: xSalida - 15, vx: canvas.width * 0.012, dano: 8, nivel: 1, especial: false });
+        if (prota.carril < 2) balas.push({ carril: prota.carril + 1, x: xSalida - 15, vx: canvas.width * 0.012, dano: 8, nivel: 1, especial: false });
       }
-      actualizarHUD();
     }
 
     function lanzarEspecial() {
-      if (!juegoActivo || combo < 10) return;
+      if (!juegoActivo || combo < 8) return;
       combo = 0;
-      sfx(240, 'sawtooth', 0.35, 0.3, 720);
       sacudida = 14;
-      textoFlotante('¡TOMO DE LOS MISERABLES!', prota.x + 40, prota.y - 90, '#D9A05B');
-      balas.push({
-        x: prota.x + 40,
-        y: canvas.height * 0.5,
-        vx: 15,
-        vy: 0,
-        r: canvas.height * 0.34,
-        dano: 55,
-        especial: true
+      sfx(240, 'sawtooth', 0.3, 0.25, 680);
+      textoFlotante('¡TOMO DE LOS MISERABLES!', canvas.width * 0.32, getCarrilY(1) - 60, '#D9A05B');
+
+      // Barre los 3 carriles a la vez
+      [0, 1, 2].forEach(c => {
+        balas.push({
+          carril: c,
+          x: canvas.width * 0.24,
+          vx: canvas.width * 0.014,
+          dano: 45,
+          nivel: 3,
+          especial: true
+        });
       });
       actualizarHUD();
     }
@@ -695,108 +697,109 @@
       vidas--;
       recibioDano = true;
       combo = 0;
-      prota.invuln = 75;
+      prota.invuln = 80;
       prota.pose = 3;
-      prota.poseTimer = 28;
+      prota.poseTimer = 30;
       sacudida = 16;
-      sfx(110, 'sawtooth', 0.3, 0.35, 50);
-      textoFlotante('¡CENSURADO!', prota.x, prota.y - 70, '#2B2A27');
+      sfx(110, 'sawtooth', 0.28, 0.32, 55);
+      textoFlotante('¡GOLPE!', canvas.width * 0.18, prota.yVisual - 65, '#2B2A27');
       actualizarHUD();
       if (vidas <= 0) finalizarJuego(false);
     }
 
-    // CONTROLES TÁCTILES (IZQUIERDA: SALTO / DESLIZAR ABAJO; DERECHA: DISPARO)
-    let touchStartY = 0;
-    const zonaIzq = document.getElementById('zona-izq');
-    zonaIzq.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      touchStartY = e.clientY;
-    });
-    zonaIzq.addEventListener('pointermove', e => {
-      if (touchStartY && e.clientY - touchStartY > 32) {
-        agacharse();
-        touchStartY = 0;
-      }
-    });
-    zonaIzq.addEventListener('pointerup', e => {
-      if (touchStartY !== 0) saltar();
-      touchStartY = 0;
-    });
+    // Eventos táctiles y teclado
+    document.getElementById('btn-arriba').addEventListener('pointerdown', e => { e.preventDefault(); moverCarril(-1); });
+    document.getElementById('btn-abajo').addEventListener('pointerdown', e => { e.preventDefault(); moverCarril(1); });
+    document.getElementById('btn-atacar').addEventListener('pointerdown', e => { e.preventDefault(); disparar(); });
+    document.getElementById('btn-especial').addEventListener('pointerdown', e => { e.preventDefault(); lanzarEspecial(); });
 
-    document.getElementById('zona-der').addEventListener('pointerdown', e => {
-      if (e.target.id === 'btn-especial') return;
-      e.preventDefault();
-      disparar();
-    });
-    document.getElementById('btn-especial').addEventListener('pointerdown', e => {
-      e.preventDefault();
-      lanzarEspecial();
-    });
-
-    // Teclado para pruebas en PC
     window.addEventListener('keydown', e => {
-      if (e.key === 'ArrowUp' || e.key === 'w') saltar();
-      if (e.key === 'ArrowDown' || e.key === 's') agacharse();
+      if (e.key === 'ArrowUp' || e.key === 'w') moverCarril(-1);
+      if (e.key === 'ArrowDown' || e.key === 's') moverCarril(1);
       if (e.key === ' ' || e.key === 'z') disparar();
       if (e.key === 'x') lanzarEspecial();
     });
 
-    // GENERACIÓN DE OLEADAS E ÍTEMS
-    function generarEntidades() {
-      const difMult = modoActual === 'dificil' ? 1.28 : (modoActual === 'subita' ? 1.35 : 1.0);
-      const velBase = (canvas.width * 0.0068) * difMult;
-      const r = Math.random();
+    // GENERACIÓN DE OLEADAS CLARAS Y JUSTAS
+    function generarOleada() {
+      const velBase = (canvas.width * 0.0040) * (modoActual === 'normal' ? 1.0 : 1.22);
+      const carril = Math.floor(Math.random() * 3);
+      const tipoRand = Math.random();
 
-      if (r < 0.34) {
-        // Enemigo Tierra: Libro encadenado (destruible con disparos)
-        enemigos.push({ tipo: 'tierra', x: canvas.width + 50, y: pisoY() - 42, w: 68, h: 82, vx: -velBase, hp: 16 });
-      } else if (r < 0.68) {
-        // Enemigo Aire: Lupa voladora (a altura media para obligar a agacharse o disparar)
-        const alto = Math.random() < 0.5 ? pisoY() - 78 : pisoY() - 165;
-        enemigos.push({ tipo: 'aire', x: canvas.width + 50, y: alto, w: 72, h: 64, vx: -velBase * 1.12, hp: 12 });
+      if (tipoRand < 0.42) {
+        // 1. Libro encadenado (camina constante, 20 HP -> 2 disparos Nv.1)
+        enemigos.push({
+          tipo: 'libro_malo',
+          carril,
+          x: canvas.width + 60,
+          vx: -velBase,
+          hp: 20,
+          maxHp: 20
+        });
+      } else if (tipoRand < 0.74) {
+        // 2. Pila de libros con cinta (obstáculo fijo de carril: hay que esquivarlo)
+        enemigos.push({
+          tipo: 'barrera',
+          carril,
+          x: canvas.width + 60,
+          vx: -velBase,
+          hp: 9999,
+          maxHp: 9999
+        });
       } else {
-        // Obstáculo indestructible: Pila con cinta de peligro (hay que saltarla)
-        enemigos.push({ tipo: 'obstaculo', x: canvas.width + 50, y: pisoY() - 44, w: 66, h: 86, vx: -velBase, hp: 9999 });
-      }
-
-      // Ítem de recompensa (riesgo: suele aparecer encima de obstáculos o en ruta de lupas)
-      if (Math.random() < 0.78) {
-        const esCafe = Math.random() < 0.22;
-        const iy = pisoY() - (85 + Math.random() * 145);
-        items.push({
-          tipo: esCafe ? 'cafe' : 'libro',
-          x: canvas.width + 95,
-          y: iy,
-          r: 22,
-          vx: -velBase
+        // 3. Lupa voladora rápida con aviso previo '⚠' de 0.9 segundos
+        alertas.push({
+          carril,
+          timer: 55,
+          alTerminar: () => {
+            enemigos.push({
+              tipo: 'lupa',
+              carril,
+              x: canvas.width + 50,
+              vx: -velBase * 1.75,
+              hp: 10,
+              maxHp: 10
+            });
+          }
         });
       }
+
+      // Generar un ítem recolectable en otro carril libre
+      const carrilItem = (carril + 1 + Math.floor(Math.random() * 2)) % 3;
+      const esCafe = Math.random() < 0.22;
+      items.push({
+        tipo: esCafe ? 'cafe' : 'libro',
+        carril: carrilItem,
+        x: canvas.width + 110,
+        vx: -velBase
+      });
     }
 
-    function incrementarComboYItem(item) {
+    function recogerItem(it) {
       combo++;
       if (combo >= 10 && fiebreTimer <= 0) {
-        fiebreTimer = 260; // ~4.3 segundos de invencibilidad
+        fiebreTimer = 280;
         desbloquearLogro('fiebre');
-        textoFlotante('¡MODO FIEBRE INVENCIBLE!', prota.x + 20, prota.y - 105, '#D9A05B');
+        textoFlotante('¡MODO FIEBRE INVENCIBLE!', canvas.width * 0.25, prota.yVisual - 80, '#D9A05B');
       }
-      if (item.tipo === 'libro') {
+
+      if (it.tipo === 'libro') {
         libros++;
         puntos += 200;
-        if (libros >= 5 && nivelArma < 2) {
+        if (libros >= 4 && nivelArma < 2) {
           nivelArma = 2;
-          textoFlotante('¡ARMA NV.2 (DOBLE ONDA)!', prota.x, prota.y - 80, '#355C7D');
-        } else if (libros >= 11 && nivelArma < 3) {
+          textoFlotante('¡ARMA NV.2 (ONDA POTENTE)!', canvas.width * 0.22, prota.yVisual - 60, '#355C7D');
+        } else if (libros >= 9 && nivelArma < 3) {
           nivelArma = 3;
-          textoFlotante('¡ARMA NV.3 (TRIPLE RÁFAGA)!', prota.x, prota.y - 80, '#355C7D');
+          textoFlotante('¡ARMA NV.3 (ONDA TRIPLE)!', canvas.width * 0.22, prota.yVisual - 60, '#355C7D');
         } else {
-          textoFlotante('+1 LIBRO CLÁSICO', item.x, item.y, '#355C7D');
+          textoFlotante('+1 LIBRO', canvas.width * 0.22, getCarrilY(it.carril) - 35, '#355C7D');
         }
-        if (libros >= 15) desbloquearLogro('coleccionista');
+        if (libros >= 12) desbloquearLogro('coleccionista');
       } else {
         vidas++;
         puntos += 300;
-        textoFlotante('+1 VIDA (CAFÉ CARGADO)', item.x, item.y, '#9E2A2B');
+        textoFlotante('+1 VIDA (CAFÉ)', canvas.width * 0.22, getCarrilY(it.carril) - 35, '#9E2A2B');
       }
       sfx(660, 'sine', 0.14, 0.2, 880);
       actualizarHUD();
@@ -814,16 +817,14 @@
       }
       guardarProgreso();
 
-      document.getElementById('fin-titulo').textContent = victoria
-        ? '¡CENSURA DERROTADA!'
-        : '¡EDICIÓN CLAUSURADA!';
+      document.getElementById('fin-titulo').textContent = victoria ? '¡CENSURA DERROTADA!' : '¡EDICIÓN CLAUSURADA!';
       document.getElementById('fin-mensaje').innerHTML = victoria
-        ? `Venciste al Inquisidor de Biblioteca.<br><strong>Puntaje: ${puntos}</strong> • Libros rescatados: ${libros}`
-        : `El Inquisidor confiscó tus libros.<br><strong>Puntaje: ${puntos}</strong> • Libros rescatados: ${libros}/12`;
+        ? `Derrotaste al Inquisidor de Biblioteca.<br><strong>Puntaje: ${puntos}</strong> • Libros rescatados: ${libros}`
+        : `Te quedaste sin vidas en el callejón.<br><strong>Puntaje: ${puntos}</strong> • Libros rescatados: ${libros}/10`;
       document.getElementById('modal-fin').classList.add('abierto');
     }
 
-    // BUCLE PRINCIPAL
+    // BUCLE DE RENDERIZADO Y LÓGICA
     function loop() {
       if (!juegoActivo) return;
 
@@ -836,155 +837,197 @@
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Enfriamiento gradual del megáfono
-      if (!sobrecalentada && calorArma > 0) {
-        calorArma = Math.max(0, calorArma - 0.38);
-        document.getElementById('fill-calor').style.width = `${calorArma}%`;
-      }
-
-      // Fondo en desplazamiento constante
-      fondoX -= 2.8;
+      // Fondo suave
+      fondoX -= 1.8;
       if (fondoX <= -canvas.width) fondoX = 0;
       if (imgFondo.complete) {
         ctx.drawImage(imgFondo, fondoX, 0, canvas.width, canvas.height);
         ctx.drawImage(imgFondo, fondoX + canvas.width, 0, canvas.width, canvas.height);
       }
-      ctx.fillStyle = 'rgba(230, 220, 195, 0.25)';
+      ctx.fillStyle = 'rgba(230, 220, 195, 0.34)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Línea de calle
-      ctx.fillStyle = '#2B2A27';
-      ctx.fillRect(0, pisoY(), canvas.width, canvas.height - pisoY());
+      // Dibujar los 3 carriles tácticos claramente marcados
+      [0, 1, 2].forEach(c => {
+        const cy = getCarrilY(c);
+        ctx.fillStyle = c === prota.carril ? 'rgba(217, 160, 91, 0.25)' : 'rgba(43, 42, 39, 0.14)';
+        ctx.fillRect(0, cy - 26, canvas.width, 52);
+        ctx.strokeStyle = c === prota.carril ? '#9E2A2B' : 'rgba(43, 42, 39, 0.35)';
+        ctx.lineWidth = c === prota.carril ? 3 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, cy + 26);
+        ctx.lineTo(canvas.width, cy + 26);
+        ctx.stroke();
+      });
 
-      // Física del protagonista
-      prota.x = canvas.width * 0.16;
-      prota.y += prota.vy;
-      if (prota.y < pisoY()) {
-        prota.vy += canvas.height * 0.00135; // Gravedad
-      } else {
-        prota.y = pisoY();
-        prota.vy = 0;
-        prota.saltos = 0;
-      }
+      // Movimiento suave del protagonista hacia su carril
+      const targetY = getCarrilY(prota.carril);
+      prota.yVisual += (targetY - prota.yVisual) * 0.28;
+      const protaX = canvas.width * 0.20;
 
-      if (prota.agachadoTimer > 0) prota.agachadoTimer--;
+      if (prota.cooldownDisparo > 0) prota.cooldownDisparo--;
       if (prota.poseTimer > 0) prota.poseTimer--;
-      else if (prota.agachadoTimer === 0 && prota.y >= pisoY()) prota.pose = 0;
+      else prota.pose = 0;
       if (prota.invuln > 0) prota.invuln--;
       if (fiebreTimer > 0) fiebreTimer--;
 
-      // Dibujar Protagonista
-      const hProta = prota.agachadoTimer > 0 ? canvas.height * 0.18 : canvas.height * 0.28;
-      const wProta = canvas.height * 0.26;
+      // Aura de Modo Fiebre
       if (fiebreTimer > 0) {
         ctx.beginPath();
-        ctx.arc(prota.x, prota.y - hProta * 0.5, hProta * 0.65, 0, Math.PI * 2);
+        ctx.arc(protaX, prota.yVisual - 20, 52, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(217, 160, 91, 0.45)';
         ctx.fill();
       }
+
+      // Dibujar Protagonista
       if (spriteProta && (prota.invuln % 6 < 3)) {
         const sw = spriteProta.width / 4;
         const sh = spriteProta.height;
-        ctx.drawImage(spriteProta, sw * prota.pose, 0, sw, sh, prota.x - wProta * 0.5, prota.y - hProta, wProta, hProta);
+        const hP = canvas.height * 0.23;
+        const wP = hP * (sw / sh);
+        ctx.drawImage(spriteProta, sw * prota.pose, 0, sw, sh, protaX - wP * 0.5, prota.yVisual - hP * 0.72, wP, hP);
       }
 
-      // Progreso hacia el Jefe o Combate contra El Inquisidor
-      if (!jefe.activo) {
-        distancia += 4.5;
-        spawnTimer--;
-        if (spawnTimer <= 0) {
-          generarEntidades();
-          spawnTimer = modoActual === 'normal' ? 68 : 52;
+      // Alertas '⚠' antes de ataques rápidos
+      alertas.forEach((al, idx) => {
+        al.timer--;
+        const ay = getCarrilY(al.carril);
+        ctx.fillStyle = '#9E2A2B';
+        ctx.strokeStyle = '#E6DCC3';
+        ctx.lineWidth = 4;
+        ctx.font = "bold 34px 'Bangers'";
+        ctx.strokeText('⚠ ¡CUIDADO!', canvas.width - 175, ay + 10);
+        ctx.fillText('⚠ ¡CUIDADO!', canvas.width - 175, ay + 10);
+
+        if (al.timer <= 0) {
+          al.alTerminar();
+          alertas.splice(idx, 1);
         }
-        if (distancia >= META_JEFE) {
+      });
+
+      // Avance de ruta o Combate contra El Inquisidor
+      if (!jefe.activo) {
+        progreso += 0.045;
+        actualizarHUD();
+        oleadaTimer--;
+        if (oleadaTimer <= 0) {
+          generarOleada();
+          oleadaTimer = modoActual === 'normal' ? 88 : 68;
+        }
+        if (progreso >= META_PROGRESO) {
           jefe.activo = true;
-          jefe.x = canvas.width * 0.80;
-          jefe.y = canvas.height * 0.5;
-          jefe.blindado = libros < 12;
-          jefe.maxHp = jefe.blindado ? 360 : 220;
+          jefe.carril = 1;
+          jefe.yVisual = getCarrilY(1);
+          jefe.blindado = libros < 10;
+          jefe.maxHp = jefe.blindado ? 320 : 180;
           jefe.hp = jefe.maxHp;
-          sfx(150, 'sawtooth', 0.4, 0.3, 80);
-          textoFlotante(jefe.blindado ? '¡JEFE CON BLINDAJE EXTRA!' : '¡EL INQUISIDOR APARECE!', canvas.width * 0.45, canvas.height * 0.35);
+          jefe.estado = 'espera';
+          jefe.timerEstado = 55;
+          sfx(150, 'sawtooth', 0.35, 0.28, 80);
+          textoFlotante(jefe.blindado ? '¡JEFE BLINDADO (POCOS LIBROS)!' : '¡EL INQUISIDOR TE ENFRENTA!', canvas.width * 0.42, canvas.height * 0.32);
           actualizarHUD();
         }
       } else {
-        // Movimiento y ataques de El Inquisidor
-        const velJefe = jefe.blindado ? 3.8 : 2.5;
-        jefe.y += jefe.dirY * velJefe;
-        if (jefe.y < canvas.height * 0.28 || jefe.y > pisoY() - 90) jefe.dirY *= -1;
+        // IA clara y justa del Jefe en los 3 carriles
+        jefe.yVisual += (getCarrilY(jefe.carril) - jefe.yVisual) * 0.15;
         if (jefe.flashDano > 0) jefe.flashDano--;
+        jefe.timerEstado--;
 
-        jefe.ataqueTimer--;
-        if (jefe.ataqueTimer <= 0) {
-          jefe.ataqueTimer = jefe.blindado ? 46 : 68;
-          const ataqueAlto = Math.random() < 0.5;
-          balasJefe.push({
-            x: jefe.x - 40,
-            y: ataqueAlto ? pisoY() - 78 : pisoY() - 28,
-            vx: -(canvas.width * (jefe.blindado ? 0.009 : 0.007)),
-            tipo: ataqueAlto ? 'lupa' : 'sello'
-          });
+        if (jefe.estado === 'espera' && jefe.timerEstado <= 0) {
+          jefe.carril = Math.floor(Math.random() * 3);
+          jefe.estado = 'apuntando';
+          jefe.timerEstado = jefe.blindado ? 42 : 58; // Tiempo justo para que el jugador cambie de carril
+        } else if (jefe.estado === 'apuntando') {
+          // Marca visual en el carril donde disparará el sello
+          const jy = getCarrilY(jefe.carril);
+          ctx.fillStyle = 'rgba(158, 42, 43, 0.35)';
+          ctx.fillRect(0, jy - 24, canvas.width * 0.8, 48);
+          ctx.fillStyle = '#9E2A2B';
+          ctx.font = "bold 26px 'Bangers'";
+          ctx.fillText('⚠ SELLO DE CENSURA', canvas.width * 0.48, jy + 8);
+
+          if (jefe.timerEstado <= 0) {
+            jefe.estado = 'espera';
+            jefe.timerEstado = jefe.blindado ? 45 : 65;
+            enemigos.push({
+              tipo: 'sello_jefe',
+              carril: jefe.carril,
+              x: canvas.width * 0.78,
+              vx: -(canvas.width * 0.011),
+              hp: 9999,
+              maxHp: 9999
+            });
+            sfx(180, 'square', 0.15, 0.25, 90);
+          }
         }
 
+        // Dibujar al Inquisidor a la derecha en su carril
         if (spriteEnemigos) {
           const sw = spriteEnemigos.width / 4;
           const sh = spriteEnemigos.height;
-          const hj = canvas.height * 0.44;
+          const hj = canvas.height * 0.30;
           const wj = hj * (sw / sh);
           ctx.save();
           if (jefe.flashDano > 0) ctx.globalAlpha = 0.5;
-          ctx.drawImage(spriteEnemigos, sw * 3, 0, sw, sh, jefe.x - wj / 2, jefe.y - hj / 2, wj, hj);
+          ctx.drawImage(spriteEnemigos, sw * 3, 0, sw, sh, canvas.width * 0.82 - wj / 2, jefe.yVisual - hj * 0.75, wj, hj);
           ctx.restore();
         }
       }
 
-      // Actualizar y dibujar Balas del Protagonista
+      // Actualizar y dibujar Disparos
       balas.forEach((b, bi) => {
         b.x += b.vx;
-        b.y += b.vy;
+        const by = getCarrilY(b.carril) - 14;
+
         ctx.save();
         ctx.fillStyle = b.especial ? '#9E2A2B' : '#D9A05B';
         ctx.strokeStyle = '#2B2A27';
         ctx.lineWidth = 3;
         if (b.especial) {
-          ctx.fillRect(b.x - 35, b.y - b.r, 70, b.r * 2);
-          ctx.strokeRect(b.x - 35, b.y - b.r, 70, b.r * 2);
+          ctx.fillRect(b.x - 24, by - 16, 48, 32);
+          ctx.strokeRect(b.x - 24, by - 16, 48, 32);
         } else {
           ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.arc(b.x, by, b.nivel > 1 ? 14 : 10, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         }
         ctx.restore();
 
-        // Impacto contra enemigos normales
+        // Golpear enemigos en ese carril
         enemigos.forEach((e, ei) => {
-          if (Math.abs(b.x - e.x) < e.w * 0.5 + b.r && Math.abs(b.y - e.y) < e.h * 0.5 + b.r) {
-            if (e.tipo !== 'obstaculo' || b.especial) {
+          if (e.carril === b.carril && Math.abs(b.x - e.x) < 42) {
+            if (e.tipo === 'barrera' || e.tipo === 'sello_jefe') {
+              if (b.especial && e.tipo === 'barrera') {
+                enemigos.splice(ei, 1);
+                textoFlotante('¡BARRERA ROTA!', e.x, by - 25, '#D9A05B');
+              } else if (!b.especial) {
+                balas.splice(bi, 1);
+                sfx(140, 'sine', 0.05, 0.1);
+              }
+            } else {
               e.hp -= b.dano;
               if (!b.especial) balas.splice(bi, 1);
               if (e.hp <= 0) {
                 enemigos.splice(ei, 1);
                 puntos += 150;
                 combo++;
-                sfx(380, 'square', 0.09, 0.2, 140);
-                textoFlotante('¡ES VÍCTOR HUGO!', e.x, e.y - 25);
+                sfx(380, 'square', 0.09, 0.18, 150);
+                textoFlotante('¡LIBRE!', e.x, by - 25);
                 actualizarHUD();
               }
-            } else if (!b.especial) {
-              balas.splice(bi, 1);
             }
           }
         });
 
-        // Impacto contra el Jefe
-        if (jefe.activo && Math.abs(b.x - jefe.x) < 65 + b.r && Math.abs(b.y - jefe.y) < 110 + b.r) {
+        // Golpear al Jefe si está en el mismo carril
+        if (jefe.activo && jefe.carril === b.carril && Math.abs(b.x - canvas.width * 0.82) < 55) {
           const danoReal = jefe.blindado ? Math.ceil(b.dano * 0.45) : b.dano;
           jefe.hp -= danoReal;
           jefe.flashDano = 6;
-          puntos += 80;
+          puntos += 100;
           if (!b.especial) balas.splice(bi, 1);
-          else b.x = canvas.width + 200; // El especial golpea una vez al jefe
+          else b.x = canvas.width + 200;
           sfx(290, 'sawtooth', 0.08, 0.2, 120);
           actualizarHUD();
           if (jefe.hp <= 0) {
@@ -993,81 +1036,71 @@
           }
         }
 
-        if (b.x > canvas.width + 100) balas.splice(bi, 1);
+        if (b.x > canvas.width + 80) balas.splice(bi, 1);
       });
 
       // Actualizar y dibujar Enemigos / Obstáculos
       enemigos.forEach((e, ei) => {
         e.x += e.vx;
-        if (spriteEnemigos) {
+        const ey = getCarrilY(e.carril);
+
+        if (e.tipo === 'sello_jefe') {
+          ctx.fillStyle = '#9E2A2B';
+          ctx.strokeStyle = '#2B2A27';
+          ctx.lineWidth = 3;
+          ctx.fillRect(e.x - 36, ey - 22, 72, 34);
+          ctx.strokeRect(e.x - 36, ey - 22, 72, 34);
+          ctx.fillStyle = '#E6DCC3';
+          ctx.font = "bold 14px 'Bangers'";
+          ctx.fillText('CENSURADO', e.x - 29, ey);
+        } else if (spriteEnemigos) {
           const sw = spriteEnemigos.width / 4;
           const sh = spriteEnemigos.height;
-          const col = e.tipo === 'tierra' ? 0 : (e.tipo === 'aire' ? 1 : 2);
-          ctx.drawImage(spriteEnemigos, sw * col, 0, sw, sh, e.x - e.w / 2, e.y - e.h / 2, e.w, e.h);
+          const col = e.tipo === 'libro_malo' ? 0 : (e.tipo === 'lupa' ? 1 : 2);
+          const he = canvas.height * 0.18;
+          const we = he * (sw / sh);
+          ctx.drawImage(spriteEnemigos, sw * col, 0, sw, sh, e.x - we / 2, ey - he * 0.72, we, he);
         }
 
-        // Colisión con jugador
-        const pTop = prota.y - hProta + 10;
-        const pBot = prota.y - 6;
-        if (Math.abs(prota.x - e.x) < (wProta * 0.32 + e.w * 0.35) && pBot > e.y - e.h * 0.42 && pTop < e.y + e.h * 0.42) {
+        // Colisión con el protagonista en el mismo carril
+        if (e.carril === prota.carril && Math.abs(e.x - protaX) < 38) {
           if (fiebreTimer > 0) {
             enemigos.splice(ei, 1);
             puntos += 250;
-            textoFlotante('¡ARRASADO!', e.x, e.y - 30, '#D9A05B');
+            textoFlotante('¡ARRASADO!', e.x, ey - 30, '#D9A05B');
             actualizarHUD();
           } else {
             enemigos.splice(ei, 1);
             danarJugador();
           }
         }
-        if (e.x < -100) enemigos.splice(ei, 1);
+
+        if (e.x < -80) enemigos.splice(ei, 1);
       });
 
-      // Proyectiles del Jefe
-      balasJefe.forEach((bj, i) => {
-        bj.x += bj.vx;
-        ctx.save();
-        ctx.fillStyle = bj.tipo === 'sello' ? '#9E2A2B' : '#355C7D';
-        ctx.strokeStyle = '#2B2A27';
-        ctx.lineWidth = 3;
-        ctx.fillRect(bj.x - 24, bj.y - 14, 48, 28);
-        ctx.strokeRect(bj.x - 24, bj.y - 14, 48, 28);
-        ctx.fillStyle = '#E6DCC3';
-        ctx.font = 'bold 11px Courier Prime';
-        ctx.fillText(bj.tipo === 'sello' ? 'CENSURA' : 'LUPA', bj.x - 20, bj.y + 4);
-        ctx.restore();
-
-        const pTop = prota.y - hProta + 10;
-        const pBot = prota.y - 6;
-        if (Math.abs(prota.x - bj.x) < 34 && pBot > bj.y - 14 && pTop < bj.y + 14) {
-          balasJefe.splice(i, 1);
-          danarJugador();
-        }
-        if (bj.x < -60) balasJefe.splice(i, 1);
-      });
-
-      // Ítems recolectables (Libros y Cafés)
+      // Ítems recolectables
       items.forEach((it, ii) => {
         it.x += it.vx;
+        const iy = getCarrilY(it.carril) - 12;
+
         ctx.save();
         ctx.beginPath();
-        ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+        ctx.arc(it.x, iy, 20, 0, Math.PI * 2);
         ctx.fillStyle = it.tipo === 'libro' ? '#355C7D' : '#9E2A2B';
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#E6DCC3';
         ctx.stroke();
         ctx.fillStyle = '#E6DCC3';
-        ctx.font = "bold 14px 'Bangers'";
-        ctx.fillText(it.tipo === 'libro' ? 'LIBRO' : 'CAFÉ', it.x - 15, it.y + 5);
+        ctx.font = "bold 13px 'Bangers'";
+        ctx.fillText(it.tipo === 'libro' ? 'LIBRO' : 'CAFÉ', it.x - 14, iy + 4);
         ctx.restore();
 
-        const pCentroY = prota.y - hProta * 0.5;
-        if (Math.hypot(prota.x - it.x, pCentroY - it.y) < it.r + wProta * 0.42) {
+        if (it.carril === prota.carril && Math.abs(it.x - protaX) < 42) {
           items.splice(ii, 1);
-          incrementarComboYItem(it);
+          recogerItem(it);
         }
-        if (it.x < -50) items.splice(ii, 1);
+        if (it.x < -60) items.splice(ii, 1);
       });
 
       // Textos flotantes
@@ -1081,7 +1114,7 @@
         ctx.fillStyle = t.color;
         ctx.fillText(t.txt, t.x, t.y);
         ctx.restore();
-        t.y -= 1.4;
+        t.y -= 1.2;
         t.a -= 0.025;
         if (t.a <= 0) textos.splice(ti, 1);
       });
@@ -1090,7 +1123,6 @@
       requestAnimationFrame(loop);
     }
 
-    // NAVEGACIÓN Y ARRANQUE
     function iniciarPartida(modo) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -1103,17 +1135,14 @@
       libros = 0;
       nivelArma = 1;
       fiebreTimer = 0;
-      calorArma = 0;
-      sobrecalentada = false;
-      distancia = 0;
-      balas = []; enemigos = []; items = []; balasJefe = []; textos = [];
+      progreso = 0;
+      balas = []; enemigos = []; items = []; alertas = []; textos = [];
       jefe.activo = false;
 
-      prota.y = pisoY();
-      prota.vy = 0;
-      prota.saltos = 0;
-      prota.agachadoTimer = 0;
+      prota.carril = 1;
+      prota.yVisual = getCarrilY(1);
       prota.invuln = 0;
+      prota.pose = 0;
 
       document.getElementById('hud-modo').textContent =
         modo === 'subita' ? '☠ MUERTE SÚBITA' : (modo === 'dificil' ? 'CAMPAÑA DIFÍCIL' : 'CAMPAÑA NORMAL');
